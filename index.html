@@ -1,0 +1,1645 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>little misteak | 奇思妙想設計作品集</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: 統一使用無襯線字體 Noto Sans TC (繁中) 搭配 Noto Sans SC (簡中備援) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        dream: {
+                            50:  '#FAFAFA',
+                            100: '#F4F4F5',
+                            200: '#E4E4E7',
+                            300: '#D4D4D8',
+                            400: '#A1A1AA',
+                            500: '#71717A',
+                            600: '#52525B',
+                            700: '#3F3F46',
+                            800: '#27272A',
+                            900: '#09090B',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['"Noto Sans TC"', '"Noto Sans SC"', 'sans-serif'],
+                        title: ['"Noto Sans TC"', '"Noto Sans SC"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* 全站統一字體 */
+        *, *::before, *::after,
+        html, body, h1, h2, h3, h4, h5, h6, p, a, span, button, input, textarea, select {
+            font-family: "Noto Sans TC", "Noto Sans SC", -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        body {
+            background-color: #979aa5;
+            background-image: linear-gradient(135deg, #acaeb9 0%, #979aa5 48%, #848792 100%);
+            color: #09090B;
+            overflow-x: hidden;
+            min-height: 100vh;
+            font-weight: 400;
+            line-height: 1.65;
+        }
+
+        /* ==================== 0. 全站固定靜態：明亮霧面銀灰細閃雷射微粒箔紙背景（無浮動，捲動時有斜向雷射反光） ==================== */
+        .silver-laser-bg {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            overflow: hidden;
+            background-color: #979aa5;
+            background-image:
+                /* 第一層：極細高頻 CSS radial-gradient 銀白／虹彩微粒細閃（0.8px–1.2px） */
+                radial-gradient(circle, rgba(255, 255, 255, 0.90) 0.75px, transparent 1.35px),
+                radial-gradient(circle, rgba(0, 229, 255, 0.64) 0.85px, transparent 1.45px),
+                radial-gradient(circle, rgba(255, 110, 64, 0.56) 0.8px, transparent 1.4px),
+                radial-gradient(circle, rgba(0, 230, 118, 0.58) 0.8px, transparent 1.4px),
+                radial-gradient(circle, rgba(179, 136, 255, 0.56) 0.85px, transparent 1.45px),
+                radial-gradient(circle, rgba(255, 215, 64, 0.54) 0.75px, transparent 1.35px),
+                /* 第二層：超高密度明亮霧面銀灰微圓點 + 針尖虹彩雷射反光點（0.9px–2.2px 半徑） */
+                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Crect width='96' height='96' fill='%23979aa5'/%3E%3Cg opacity='0.92'%3E%3Ccircle cx='4' cy='5' r='2.1' fill='%23a6a9b4'/%3E%3Ccircle cx='11' cy='3' r='1.8' fill='%23888b96'/%3E%3Ccircle cx='18' cy='7' r='2.0' fill='%23b5b8c3'/%3E%3Ccircle cx='26' cy='4' r='1.7' fill='%238d909b'/%3E%3Ccircle cx='33' cy='8' r='2.2' fill='%23abafb9'/%3E%3Ccircle cx='41' cy='5' r='1.9' fill='%238a8d98'/%3E%3Ccircle cx='49' cy='3' r='2.0' fill='%23b1b4bf'/%3E%3Ccircle cx='57' cy='7' r='1.8' fill='%239295a0'/%3E%3Ccircle cx='65' cy='4' r='2.1' fill='%23a9acb7'/%3E%3Ccircle cx='73' cy='8' r='1.9' fill='%23898c97'/%3E%3Ccircle cx='81' cy='5' r='2.0' fill='%23b7bac5'/%3E%3Ccircle cx='89' cy='3' r='1.8' fill='%239497a2'/%3E%3Ccircle cx='7' cy='15' r='1.9' fill='%23adb0bb'/%3E%3Ccircle cx='14' cy='18' r='2.1' fill='%238b8e99'/%3E%3Ccircle cx='22' cy='14' r='1.8' fill='%23babdc8'/%3E%3Ccircle cx='30' cy='17' r='2.0' fill='%2390939e'/%3E%3Ccircle cx='37' cy='13' r='1.9' fill='%23aaadb8'/%3E%3Ccircle cx='45' cy='18' r='2.2' fill='%23858893'/%3E%3Ccircle cx='53' cy='14' r='1.8' fill='%23b2b5c0'/%3E%3Ccircle cx='61' cy='17' r='2.0' fill='%239295a0'/%3E%3Ccircle cx='69' cy='13' r='1.7' fill='%23b0b3be'/%3E%3Ccircle cx='77' cy='18' r='2.1' fill='%238c8f9a'/%3E%3Ccircle cx='85' cy='14' r='1.9' fill='%23b4b7c2'/%3E%3Ccircle cx='93' cy='17' r='1.8' fill='%239699a4'/%3E%3Ccircle cx='3' cy='27' r='2.0' fill='%2391949f'/%3E%3Ccircle cx='10' cy='25' r='1.8' fill='%23b0b3be'/%3E%3Ccircle cx='19' cy='28' r='2.1' fill='%23898c97'/%3E%3Ccircle cx='27' cy='24' r='1.9' fill='%23b9bcc7'/%3E%3Ccircle cx='35' cy='27' r='2.0' fill='%239497a2'/%3E%3Ccircle cx='43' cy='25' r='1.7' fill='%23abafb9'/%3E%3Ccircle cx='51' cy='29' r='2.1' fill='%238b8e99'/%3E%3Ccircle cx='59' cy='24' r='1.9' fill='%23b5b8c3'/%3E%3Ccircle cx='67' cy='28' r='2.0' fill='%238f929d'/%3E%3Ccircle cx='75' cy='25' r='1.8' fill='%23acaeb9'/%3E%3Ccircle cx='83' cy='29' r='2.1' fill='%23888b96'/%3E%3Ccircle cx='91' cy='24' r='1.9' fill='%23b2b5c0'/%3E%3Ccircle cx='6' cy='38' r='2.1' fill='%23b1b4bf'/%3E%3Ccircle cx='15' cy='36' r='1.8' fill='%2390939e'/%3E%3Ccircle cx='23' cy='40' r='2.0' fill='%23a6a9b4'/%3E%3Ccircle cx='31' cy='35' r='1.9' fill='%238a8d98'/%3E%3Ccircle cx='39' cy='39' r='2.1' fill='%23b9bcc7'/%3E%3Ccircle cx='47' cy='36' r='1.8' fill='%239396a1'/%3E%3Ccircle cx='55' cy='40' r='2.0' fill='%23aaadb8'/%3E%3Ccircle cx='63' cy='35' r='1.8' fill='%238c8f9a'/%3E%3Ccircle cx='71' cy='39' r='2.2' fill='%23b4b7c2'/%3E%3Ccircle cx='79' cy='36' r='1.9' fill='%239295a0'/%3E%3Ccircle cx='87' cy='40' r='2.0' fill='%23afb2bd'/%3E%3Ccircle cx='95' cy='35' r='1.7' fill='%238d909b'/%3E%3Ccircle cx='4' cy='50' r='1.9' fill='%238e919c'/%3E%3Ccircle cx='12' cy='48' r='2.1' fill='%23b4b7c2'/%3E%3Ccircle cx='20' cy='52' r='1.8' fill='%239295a0'/%3E%3Ccircle cx='28' cy='47' r='2.0' fill='%23adb0bb'/%3E%3Ccircle cx='36' cy='51' r='1.9' fill='%23898c97'/%3E%3Ccircle cx='44' cy='48' r='2.1' fill='%23babdc8'/%3E%3Ccircle cx='52' cy='52' r='1.8' fill='%2391949f'/%3E%3Ccircle cx='60' cy='47' r='2.0' fill='%23a9acb7'/%3E%3Ccircle cx='68' cy='51' r='1.9' fill='%238b8e99'/%3E%3Ccircle cx='76' cy='48' r='2.1' fill='%23b2b5c0'/%3E%3Ccircle cx='84' cy='52' r='1.8' fill='%23979aa5'/%3E%3Ccircle cx='92' cy='47' r='2.0' fill='%23abafb9'/%3E%3Ccircle cx='8' cy='62' r='2.0' fill='%23a9acb7'/%3E%3Ccircle cx='16' cy='60' r='1.9' fill='%238a8d98'/%3E%3Ccircle cx='24' cy='64' r='2.1' fill='%23b7bac5'/%3E%3Ccircle cx='32' cy='59' r='1.8' fill='%239295a0'/%3E%3Ccircle cx='40' cy='63' r='2.0' fill='%23acaeb9'/%3E%3Ccircle cx='48' cy='60' r='1.9' fill='%23898c97'/%3E%3Ccircle cx='56' cy='64' r='2.2' fill='%23b9bcc7'/%3E%3Ccircle cx='64' cy='59' r='1.8' fill='%239396a1'/%3E%3Ccircle cx='72' cy='63' r='2.0' fill='%23aaadb8'/%3E%3Ccircle cx='80' cy='60' r='1.9' fill='%238c8f9a'/%3E%3Ccircle cx='88' cy='64' r='2.1' fill='%23b4b7c2'/%3E%3Ccircle cx='5' cy='74' r='2.1' fill='%239295a0'/%3E%3Ccircle cx='13' cy='72' r='1.8' fill='%23b1b4bf'/%3E%3Ccircle cx='21' cy='76' r='2.0' fill='%238b8e99'/%3E%3Ccircle cx='29' cy='71' r='1.9' fill='%23afb2bd'/%3E%3Ccircle cx='37' cy='75' r='2.1' fill='%238f929d'/%3E%3Ccircle cx='45' cy='72' r='1.8' fill='%23b5b8c3'/%3E%3Ccircle cx='53' cy='76' r='2.0' fill='%2390939e'/%3E%3Ccircle cx='61' cy='71' r='1.9' fill='%23abafb9'/%3E%3Ccircle cx='69' cy='75' r='2.1' fill='%23888b96'/%3E%3Ccircle cx='77' cy='72' r='1.8' fill='%23b9bcc7'/%3E%3Ccircle cx='85' cy='76' r='2.0' fill='%239497a2'/%3E%3Ccircle cx='93' cy='71' r='1.9' fill='%23a8abb6'/%3E%3Ccircle cx='2' cy='86' r='1.9' fill='%23adb0bb'/%3E%3Ccircle cx='9' cy='88' r='2.1' fill='%23898c97'/%3E%3Ccircle cx='17' cy='84' r='1.8' fill='%23b9bcc7'/%3E%3Ccircle cx='25' cy='87' r='2.0' fill='%2391949f'/%3E%3Ccircle cx='33' cy='83' r='1.9' fill='%23acaeb9'/%3E%3Ccircle cx='41' cy='88' r='2.1' fill='%238b8e99'/%3E%3Ccircle cx='49' cy='84' r='1.8' fill='%23b2b5c0'/%3E%3Ccircle cx='57' cy='87' r='2.0' fill='%239295a0'/%3E%3Ccircle cx='65' cy='83' r='1.9' fill='%23aaadb8'/%3E%3Ccircle cx='73' cy='88' r='2.1' fill='%238a8d98'/%3E%3Ccircle cx='81' cy='84' r='1.8' fill='%23b7bac5'/%3E%3Ccircle cx='89' cy='87' r='2.0' fill='%239295a0'/%3E%3C/g%3E%3Cg%3E%3Ccircle cx='8' cy='10' r='1.3' fill='%2300E5FF' opacity='0.95'/%3E%3Ccircle cx='21' cy='5' r='1.1' fill='%23FF6E40' opacity='0.92'/%3E%3Ccircle cx='34' cy='12' r='1.2' fill='%2300E676' opacity='0.92'/%3E%3Ccircle cx='48' cy='6' r='1.0' fill='%23FFD740' opacity='0.90'/%3E%3Ccircle cx='62' cy='11' r='1.3' fill='%232979FF' opacity='0.95'/%3E%3Ccircle cx='76' cy='5' r='1.1' fill='%23FF80AB' opacity='0.92'/%3E%3Ccircle cx='88' cy='12' r='1.2' fill='%2364FFDA' opacity='0.94'/%3E%3Ccircle cx='12' cy='22' r='1.2' fill='%23B388FF' opacity='0.92'/%3E%3Ccircle cx='26' cy='19' r='1.1' fill='%2318FFFF' opacity='0.95'/%3E%3Ccircle cx='40' cy='23' r='1.3' fill='%23FFAB40' opacity='0.90'/%3E%3Ccircle cx='54' cy='19' r='1.0' fill='%2369F0AE' opacity='0.94'/%3E%3Ccircle cx='68' cy='22' r='1.2' fill='%23EA80FC' opacity='0.92'/%3E%3Ccircle cx='82' cy='19' r='1.1' fill='%2340C4FF' opacity='0.95'/%3E%3Ccircle cx='94' cy='24' r='1.0' fill='%23FFFFFF' opacity='0.99'/%3E%3Ccircle cx='5' cy='33' r='1.1' fill='%2300E676' opacity='0.92'/%3E%3Ccircle cx='18' cy='31' r='1.3' fill='%232979FF' opacity='0.95'/%3E%3Ccircle cx='32' cy='34' r='1.0' fill='%23FF6E40' opacity='0.90'/%3E%3Ccircle cx='46' cy='30' r='1.2' fill='%23FFFFFF' opacity='0.99'/%3E%3Ccircle cx='60' cy='33' r='1.1' fill='%2300E5FF' opacity='0.94'/%3E%3Ccircle cx='74' cy='31' r='1.2' fill='%23FF4081' opacity='0.90'/%3E%3Ccircle cx='87' cy='34' r='1.1' fill='%23B2FF59' opacity='0.92'/%3E%3Ccircle cx='11' cy='44' r='1.2' fill='%23FFD740' opacity='0.92'/%3E%3Ccircle cx='25' cy='42' r='1.0' fill='%2364FFDA' opacity='0.94'/%3E%3Ccircle cx='38' cy='45' r='1.3' fill='%237C4DFF' opacity='0.94'/%3E%3Ccircle cx='52' cy='42' r='1.1' fill='%23FF9100' opacity='0.90'/%3E%3Ccircle cx='66' cy='45' r='1.2' fill='%2318FFFF' opacity='0.95'/%3E%3Ccircle cx='80' cy='42' r='1.0' fill='%23F48FB1' opacity='0.92'/%3E%3Ccircle cx='92' cy='46' r='1.1' fill='%2300E676' opacity='0.94'/%3E%3Ccircle cx='7' cy='57' r='1.3' fill='%2340C4FF' opacity='0.95'/%3E%3Ccircle cx='20' cy='55' r='1.1' fill='%23FF6E40' opacity='0.92'/%3E%3Ccircle cx='34' cy='58' r='1.2' fill='%2300E5FF' opacity='0.95'/%3E%3Ccircle cx='48' cy='54' r='1.0' fill='%23E040FB' opacity='0.92'/%3E%3Ccircle cx='62' cy='57' r='1.2' fill='%2369F0AE' opacity='0.94'/%3E%3Ccircle cx='76' cy='55' r='1.1' fill='%23FFFFFF' opacity='0.99'/%3E%3Ccircle cx='89' cy='58' r='1.2' fill='%232979FF' opacity='0.94'/%3E%3Ccircle cx='13' cy='69' r='1.1' fill='%2300E676' opacity='0.92'/%3E%3Ccircle cx='27' cy='67' r='1.3' fill='%23FF80AB' opacity='0.92'/%3E%3Ccircle cx='41' cy='70' r='1.0' fill='%2318FFFF' opacity='0.95'/%3E%3Ccircle cx='55' cy='67' r='1.2' fill='%23FFD740' opacity='0.90'/%3E%3Ccircle cx='69' cy='70' r='1.1' fill='%23B388FF' opacity='0.94'/%3E%3Ccircle cx='83' cy='67' r='1.2' fill='%23FF6E40' opacity='0.90'/%3E%3Ccircle cx='4' cy='81' r='1.2' fill='%2364FFDA' opacity='0.95'/%3E%3Ccircle cx='18' cy='79' r='1.0' fill='%23FFFFFF' opacity='0.99'/%3E%3Ccircle cx='31' cy='82' r='1.3' fill='%2300B0FF' opacity='0.95'/%3E%3Ccircle cx='45' cy='79' r='1.1' fill='%2300E676' opacity='0.92'/%3E%3Ccircle cx='59' cy='82' r='1.2' fill='%23FF4081' opacity='0.92'/%3E%3Ccircle cx='73' cy='79' r='1.1' fill='%2340C4FF' opacity='0.94'/%3E%3Ccircle cx='87' cy='82' r='1.2' fill='%23EEFF41' opacity='0.88'/%3E%3Ccircle cx='12' cy='92' r='1.1' fill='%23EA80FC' opacity='0.92'/%3E%3Ccircle cx='28' cy='93' r='1.2' fill='%2300E5FF' opacity='0.95'/%3E%3Ccircle cx='44' cy='91' r='1.0' fill='%23FFAB40' opacity='0.90'/%3E%3Ccircle cx='60' cy='93' r='1.3' fill='%2369F0AE' opacity='0.94'/%3E%3Ccircle cx='76' cy='91' r='1.1' fill='%232979FF' opacity='0.95'/%3E%3Ccircle cx='91' cy='93' r='1.1' fill='%23FFFFFF' opacity='0.98'/%3E%3C/g%3E%3C/svg%3E"),
+                /* 底層明亮霧面銀灰金屬漸層 */
+                linear-gradient(135deg, #acaeb9 0%, #979aa5 48%, #848792 100%);
+            background-size: 14px 14px, 19px 19px, 23px 23px, 17px 17px, 25px 25px, 21px 21px, 96px 96px, 100% 100%;
+            background-position: 0 0, 5px 8px, 11px 3px, 3px 13px, 9px 17px, 14px 6px, 0 0, 0 0;
+        }
+        /* 捲動連動斜向雷射反光層：隨 window.scrollY 平滑滑動與微調虹彩色相 */
+        .silver-laser-scroll-sheen {
+            position: absolute;
+            inset: -40%;
+            pointer-events: none;
+            background:
+                linear-gradient(
+                    118deg,
+                    rgba(255, 255, 255, 0) 0%,
+                    rgba(255, 255, 255, 0) 32%,
+                    rgba(0, 229, 255, 0.10) 40%,
+                    rgba(255, 255, 255, 0.28) 46%,
+                    rgba(255, 255, 255, 0.36) 50%,
+                    rgba(255, 215, 64, 0.10) 54%,
+                    rgba(179, 136, 255, 0.10) 58%,
+                    rgba(0, 230, 118, 0.08) 62%,
+                    rgba(255, 255, 255, 0) 70%,
+                    rgba(255, 255, 255, 0) 100%
+                );
+            transform: translateX(var(--sheen-x, -18%)) translateZ(0);
+            filter: hue-rotate(var(--sheen-hue, 0deg));
+            will-change: transform, filter;
+        }
+        /* 靜態斜向棱鏡折光層：模擬真實亮銀雷射貼紙在不同角度下的銀白／微彩虹光澤 */
+        .silver-laser-bg::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                linear-gradient(
+                    118deg,
+                    rgba(255, 255, 255, 0) 0%,
+                    rgba(255, 255, 255, 0.16) 18%,
+                    rgba(0, 229, 255, 0.08) 28%,
+                    rgba(179, 136, 255, 0.06) 36%,
+                    rgba(255, 255, 255, 0.06) 48%,
+                    rgba(255, 215, 64, 0.07) 60%,
+                    rgba(0, 230, 118, 0.07) 70%,
+                    rgba(255, 255, 255, 0.17) 82%,
+                    rgba(255, 255, 255, 0) 100%
+                ),
+                radial-gradient(ellipse at 18% 22%, rgba(255, 255, 255, 0.16) 0%, transparent 45%),
+                radial-gradient(ellipse at 82% 76%, rgba(220, 238, 255, 0.14) 0%, transparent 42%);
+            pointer-events: none;
+        }
+        /* 靜態針尖細閃反光顆粒層（增加真實箔紙亮銀微粒感） */
+        .silver-laser-bg::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image:
+                radial-gradient(circle, rgba(255, 255, 255, 0.56) 0.65px, transparent 1.25px),
+                radial-gradient(circle, rgba(185, 245, 255, 0.40) 0.65px, transparent 1.25px),
+                radial-gradient(circle, rgba(45, 48, 56, 0.18) 0.7px, transparent 1.3px);
+            background-size: 16px 16px, 28px 28px, 22px 22px;
+            background-position: 3px 6px, 12px 9px, 7px 15px;
+            opacity: 0.85;
+            pointer-events: none;
+        }
+
+        /* ==================== 1. 極黑銀色閃粉導覽列 ==================== */
+        .glitter-nav {
+            background-color: #050505;
+            background-image:
+                radial-gradient(circle at 12% 28%, rgba(255,255,255,0.22) 0%, transparent 18%),
+                radial-gradient(circle at 82% 72%, rgba(228,228,231,0.18) 0%, transparent 22%),
+                radial-gradient(circle at 50% 10%, rgba(255,255,255,0.15) 0%, transparent 25%),
+                linear-gradient(180deg, #000000 0%, #050505 55%, #0A0A0A 100%);
+            border-bottom: 1px solid rgba(255,255,255,0.14);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+            position: relative;
+        }
+        .glitter-nav::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            background-image:
+                radial-gradient(rgba(255,255,255,0.98) 1px, transparent 1.5px),
+                radial-gradient(rgba(226,232,240,0.88) 0.9px, transparent 1.45px),
+                radial-gradient(rgba(255,255,255,0.72) 0.75px, transparent 1.25px),
+                radial-gradient(rgba(216,243,255,0.78) 0.85px, transparent 1.4px),
+                radial-gradient(rgba(255,255,255,0.6) 0.6px, transparent 1.1px);
+            background-size: 54px 54px, 38px 38px, 26px 26px, 46px 46px, 19px 19px;
+            background-position: 0 0, 18px 22px, 9px 7px, 27px 14px, 5px 12px;
+            opacity: 0.72;
+            animation: dustShimmer 4.6s ease-in-out infinite alternate;
+        }
+        @keyframes dustShimmer {
+            0% { opacity: 0.55; }
+            100% { opacity: 0.85; }
+        }
+
+        /* 導覽列內容區微霧深色遮罩，確保大量星點下文字依然清晰易讀 */
+        .nav-content-scrim {
+            background: radial-gradient(ellipse at 50% 50%, rgba(5, 5, 8, 0.42) 0%, rgba(5, 5, 8, 0.14) 68%, transparent 100%);
+            border-radius: 9999px;
+        }
+
+        /* 導覽列 26 顆柔光閃爍星芒 */
+        .nav-starburst {
+            position: absolute;
+            border-radius: 9999px;
+            background: radial-gradient(circle, rgba(255,255,255,1) 0%, rgba(255,255,255,0.75) 26%, rgba(255,255,255,0.18) 60%, transparent 100%);
+            filter: blur(1.8px);
+            box-shadow: 0 0 14px 4px rgba(255,255,255,0.34);
+            animation: softStarTwinkle var(--tw-dur, 3s) ease-in-out var(--tw-delay, 0s) infinite alternate;
+            pointer-events: none;
+        }
+        .nav-starburst.pinpoint {
+            filter: blur(0.6px);
+            box-shadow: 0 0 8px 2px rgba(255,255,255,0.72);
+        }
+        @keyframes softStarTwinkle {
+            0% { opacity: 0.22; transform: scale(0.68); }
+            50% { opacity: 0.96; transform: scale(1.28); }
+            100% { opacity: 0.38; transform: scale(0.86); }
+        }
+
+        /* 導覽列 LOGO 浮動動畫 */
+        .logo-float {
+            animation: logoFloatAnim 3.6s ease-in-out infinite;
+            will-change: transform;
+        }
+        @keyframes logoFloatAnim {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-8px) rotate(2deg); }
+        }
+
+        /* 導覽列 little misteak 品牌字樣：高密度彩色細閃填色 + 浮動動畫 */
+        .glitter-text-float {
+            display: inline-block;
+            color: transparent;
+            -webkit-background-clip: text;
+            background-clip: text;
+            background-color: #FFFFFF;
+            background-image:
+                radial-gradient(circle, #FFFFFF 0.9px, transparent 1.6px),
+                radial-gradient(circle, #FF1E8A 1.1px, transparent 2px),
+                radial-gradient(circle, #FFE600 1px, transparent 1.9px),
+                radial-gradient(circle, #00F5FF 1px, transparent 1.9px),
+                radial-gradient(circle, #C84BFF 1.1px, transparent 2px),
+                linear-gradient(125deg, #FF1E8A 0%, #FFE600 22%, #00F5FF 45%, #7B2CBF 70%, #FF1E8A 100%);
+            background-size: 8px 8px, 11px 11px, 10px 10px, 12px 12px, 11px 11px, 320% 320%;
+            background-position: 0 0, 3px 5px, 6px 2px, 2px 8px, 9px 4px, 0% 50%;
+            filter:
+                drop-shadow(0 0 8px rgba(255, 30, 138, 0.65))
+                drop-shadow(0 0 12px rgba(0, 245, 255, 0.5))
+                drop-shadow(0 2px 6px rgba(0, 0, 0, 0.55));
+            animation:
+                frameGlitterShift 3.2s linear infinite alternate,
+                brandFloat 3.6s ease-in-out infinite;
+            will-change: transform, background-position;
+        }
+        @keyframes brandFloat {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-7px) rotate(-1deg); }
+        }
+
+        /* 導覽列底部無文字彩色細閃跑馬燈：高 20px、28s 緩慢由左向右移動 */
+        .nav-glitter-marquee {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            height: 20px;
+            overflow: hidden;
+            pointer-events: none;
+            z-index: 20;
+            background-color: #0D0514;
+            border-top: 1px solid rgba(255, 255, 255, 0.55);
+            box-shadow:
+                0 2px 12px rgba(255, 30, 138, 0.65),
+                0 4px 18px rgba(0, 245, 255, 0.5);
+        }
+        .nav-glitter-marquee-track {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 200%;
+            height: 100%;
+            background-image:
+                radial-gradient(circle, #FFFFFF 0.9px, transparent 1.6px),
+                radial-gradient(circle, #FF1E8A 1.1px, transparent 2px),
+                radial-gradient(circle, #FFE600 1px, transparent 1.9px),
+                radial-gradient(circle, #00F5FF 1px, transparent 1.9px),
+                radial-gradient(circle, #C84BFF 1.1px, transparent 2px),
+                linear-gradient(90deg, #FF1E8A 0%, #FFE600 12.5%, #00F5FF 25%, #7B2CBF 37.5%, #FF1E8A 50%, #FFE600 62.5%, #00F5FF 75%, #7B2CBF 87.5%, #FF1E8A 100%);
+            background-size: 8px 8px, 11px 11px, 10px 10px, 12px 12px, 11px 11px, 100% 100%;
+            background-position: 0 0, 3px 5px, 6px 2px, 2px 8px, 9px 4px, 0 0;
+            animation: marqueeMoveRight 28s linear infinite;
+            will-change: transform;
+        }
+        /* ==================== 頁尾極黑銀粉星芒背景 ==================== */
+        .glitter-footer {
+            position: relative;
+            overflow: hidden;
+            background-color: #050505;
+            background-image:
+                radial-gradient(circle at 18% 35%, rgba(255,255,255,0.18) 0%, transparent 24%),
+                radial-gradient(circle at 82% 65%, rgba(228,228,231,0.16) 0%, transparent 26%),
+                linear-gradient(180deg, #0A0A0A 0%, #050505 55%, #000000 100%);
+            border-top: 1px solid rgba(255, 255, 255, 0.16);
+            box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.45);
+        }
+        .glitter-footer::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            background-image:
+                radial-gradient(rgba(255,255,255,0.95) 1px, transparent 1.5px),
+                radial-gradient(rgba(226,232,240,0.8) 0.85px, transparent 1.4px),
+                radial-gradient(rgba(216,243,255,0.75) 0.8px, transparent 1.35px);
+            background-size: 56px 56px, 38px 38px, 28px 28px;
+            background-position: 0 0, 16px 20px, 8px 10px;
+            opacity: 0.55;
+            animation: dustShimmer 4.8s ease-in-out infinite alternate;
+        }
+        .footer-glitter-bar {
+            position: absolute;
+            left: 0;
+            right: 0;
+            top: 0;
+            height: 20px;
+            overflow: hidden;
+            pointer-events: none;
+            z-index: 20;
+            background-color: #0D0514;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.55);
+            box-shadow:
+                0 2px 12px rgba(255, 30, 138, 0.65),
+                0 4px 18px rgba(0, 245, 255, 0.5);
+        }
+        @keyframes marqueeMoveRight {
+            0% { transform: translateX(-50%); }
+            100% { transform: translateX(0%); }
+        }
+
+        /* ==================== 2. 極黑銀色閃粉按鈕 ==================== */
+        .btn-glitter {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, #000000 0%, #18181B 45%, #3F3F46 100%);
+            color: #FFFFFF;
+            text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85);
+            border: 1.5px solid rgba(255, 255, 255, 0.38);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.38);
+            transition: transform 0.22s ease, box-shadow 0.22s ease;
+        }
+        .btn-glitter::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 60%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.35), transparent);
+            transform: skewX(-25deg);
+            animation: shineSweep 4s infinite;
+            pointer-events: none;
+        }
+        .btn-glitter:hover {
+            transform: translateY(-2px) scale(1.03);
+            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+        }
+        .btn-glitter.active-nav {
+            box-shadow: 0 0 0 2px #FFFFFF, 0 0 18px rgba(255, 255, 255, 0.55);
+        }
+        @keyframes shineSweep {
+            0%, 60% { left: -100%; }
+            100% { left: 200%; }
+        }
+
+        /* 按鍵內部柔光星芒 */
+        .btn-starburst {
+            position: absolute;
+            border-radius: 9999px;
+            background: radial-gradient(circle, rgba(255,255,255,1) 0%, rgba(255,255,255,0.65) 30%, transparent 75%);
+            filter: blur(2px);
+            pointer-events: none;
+            animation: btnSoftTwinkle var(--tw-dur, 2.8s) ease-in-out var(--tw-delay, 0s) infinite alternate;
+        }
+        @keyframes btnSoftTwinkle {
+            0% { opacity: 0.15; transform: scale(0.6); }
+            100% { opacity: 0.95; transform: scale(1.25); }
+        }
+
+        /* ==================== 3. 高密度霓虹彩色細閃共用語彙 ==================== */
+        @keyframes frameGlitterShift {
+            0% { background-position: 0 0, 3px 5px, 6px 2px, 2px 8px, 9px 4px, 0% 50%; }
+            100% { background-position: 8px 6px, 11px 13px, 14px 9px, 9px 2px, 2px 11px, 100% 50%; }
+        }
+        @keyframes frameSparkleTwinkle {
+            0% { opacity: 0.45; filter: brightness(0.95) contrast(1.1); }
+            50% { opacity: 1; filter: brightness(1.85) contrast(1.35); }
+            100% { opacity: 0.65; filter: brightness(1.35) contrast(1.2); }
+        }
+        @keyframes frameSweepFlash {
+            0%, 62% { left: -120%; opacity: 0; }
+            75% { opacity: 1; }
+            100% { left: 220%; opacity: 0; }
+        }
+
+        /* 作品輪播亮粉畫框（16px 加厚爆閃細閃版） */
+        .glitter-frame {
+            position: relative;
+            padding: 16px;
+            border-radius: 2rem;
+            overflow: hidden;
+            background-color: #0D0514;
+            background-image:
+                radial-gradient(circle, #FFFFFF 0.9px, transparent 1.6px),
+                radial-gradient(circle, #FF1E8A 1.1px, transparent 2px),
+                radial-gradient(circle, #FFE600 1px, transparent 1.9px),
+                radial-gradient(circle, #00F5FF 1px, transparent 1.9px),
+                radial-gradient(circle, #C84BFF 1.1px, transparent 2px),
+                linear-gradient(125deg, #FF1E8A 0%, #FFE600 22%, #00F5FF 45%, #7B2CBF 70%, #FF1E8A 100%);
+            background-size: 8px 8px, 11px 11px, 10px 10px, 12px 12px, 11px 11px, 320% 320%;
+            background-position: 0 0, 3px 5px, 6px 2px, 2px 8px, 9px 4px, 0% 50%;
+            box-shadow:
+                0 14px 36px rgba(0, 0, 0, 0.42),
+                0 0 28px rgba(255, 30, 138, 0.65),
+                0 0 34px rgba(0, 245, 255, 0.55),
+                0 0 42px rgba(255, 230, 0, 0.35),
+                inset 0 0 0 1.5px rgba(255, 255, 255, 0.9);
+            animation: frameGlitterShift 3.2s linear infinite alternate;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+        .glitter-frame::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            background-image:
+                radial-gradient(circle, #FFFFFF 1px, transparent 1.8px),
+                radial-gradient(circle, #FFF59D 0.9px, transparent 1.7px),
+                radial-gradient(circle, #FF77C8 1px, transparent 1.8px),
+                radial-gradient(circle, #7DF9FF 1px, transparent 1.8px);
+            background-size: 14px 14px, 16px 16px, 15px 15px, 18px 18px;
+            background-position: 2px 4px, 9px 1px, 6px 11px, 12px 7px;
+            opacity: 0.95;
+            mix-blend-mode: screen;
+            animation: frameSparkleTwinkle 0.95s ease-in-out infinite alternate;
+        }
+        .glitter-frame::after {
+            content: '';
+            position: absolute;
+            top: -40%;
+            left: -120%;
+            width: 55%;
+            height: 180%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.72), rgba(255, 230, 0, 0.45), transparent);
+            transform: rotate(24deg);
+            pointer-events: none;
+            z-index: 1;
+            animation: frameSweepFlash 2.6s ease-in-out infinite;
+        }
+        .glitter-frame > * {
+            position: relative;
+            z-index: 2;
+        }
+        .glitter-frame:hover {
+            transform: translateY(-3px) scale(1.008);
+            box-shadow:
+                0 18px 44px rgba(0, 0, 0, 0.5),
+                0 0 38px rgba(255, 30, 138, 0.9),
+                0 0 46px rgba(0, 245, 255, 0.8),
+                0 0 56px rgba(255, 230, 0, 0.65),
+                inset 0 0 0 2px #FFFFFF;
+        }
+
+        /* 歡迎標籤 & 漢堡選單共用：彩色細閃爆閃底色 */
+        .glitter-pill {
+            position: relative;
+            overflow: hidden;
+            color: #FFFFFF;
+            text-shadow: 0 1px 4px rgba(0, 0, 0, 0.65);
+            background-color: #0D0514;
+            background-image:
+                radial-gradient(circle, #FFFFFF 0.9px, transparent 1.6px),
+                radial-gradient(circle, #FF1E8A 1.1px, transparent 2px),
+                radial-gradient(circle, #FFE600 1px, transparent 1.9px),
+                radial-gradient(circle, #00F5FF 1px, transparent 1.9px),
+                radial-gradient(circle, #C84BFF 1.1px, transparent 2px),
+                linear-gradient(125deg, #FF1E8A 0%, #FFE600 22%, #00F5FF 45%, #7B2CBF 70%, #FF1E8A 100%);
+            background-size: 8px 8px, 11px 11px, 10px 10px, 12px 12px, 11px 11px, 320% 320%;
+            background-position: 0 0, 3px 5px, 6px 2px, 2px 8px, 9px 4px, 0% 50%;
+            border: 1.5px solid rgba(255, 255, 255, 0.85);
+            box-shadow:
+                0 6px 18px rgba(0, 0, 0, 0.28),
+                0 0 16px rgba(255, 30, 138, 0.55),
+                0 0 22px rgba(0, 245, 255, 0.45);
+            animation: frameGlitterShift 3.2s linear infinite alternate;
+        }
+        .glitter-pill::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            background-image:
+                radial-gradient(circle, #FFFFFF 1px, transparent 1.8px),
+                radial-gradient(circle, #FFF59D 0.9px, transparent 1.7px),
+                radial-gradient(circle, #FF77C8 1px, transparent 1.8px),
+                radial-gradient(circle, #7DF9FF 1px, transparent 1.8px);
+            background-size: 14px 14px, 16px 16px, 15px 15px, 18px 18px;
+            background-position: 2px 4px, 9px 1px, 6px 11px, 12px 7px;
+            opacity: 0.9;
+            mix-blend-mode: screen;
+            animation: frameSparkleTwinkle 0.95s ease-in-out infinite alternate;
+        }
+
+        /* ==================== 4. 全站每個區塊明顯柔和上下浮動 + 高對比磨砂白卡片 ==================== */
+        @keyframes sectionFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-14px); }
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1.5px solid rgba(255, 255, 255, 0.98);
+            box-shadow: 0 14px 38px rgba(15, 23, 42, 0.12), inset 0 1px 0 rgba(255, 255, 255, 1);
+            animation: sectionFloat var(--sf-dur, 3.8s) ease-in-out var(--sf-delay, 0s) infinite;
+            will-change: transform;
+            transition: box-shadow 0.25s ease;
+        }
+        .glass-card:hover {
+            animation-play-state: paused;
+            box-shadow: 0 18px 44px rgba(15, 23, 42, 0.18);
+        }
+        .block-float {
+            animation: sectionFloat var(--sf-dur, 4s) ease-in-out var(--sf-delay, 0s) infinite;
+            will-change: transform;
+        }
+        .block-float:hover {
+            animation-play-state: paused;
+        }
+
+        /* 錯開各區塊浮動時間 */
+        .float-delay-1 { --sf-delay: 0.0s; --sf-dur: 3.6s; }
+        .float-delay-2 { --sf-delay: 0.5s; --sf-dur: 4.0s; }
+        .float-delay-3 { --sf-delay: 1.0s; --sf-dur: 3.8s; }
+        .float-delay-4 { --sf-delay: 1.4s; --sf-dur: 4.2s; }
+        .float-delay-5 { --sf-delay: 0.7s; --sf-dur: 4.4s; }
+
+        /* 手風琴項目微幅浮動 */
+        .accordion-item {
+            animation: accordionSubtleFloat 4.2s ease-in-out infinite;
+            will-change: transform;
+        }
+        .accordion-item:nth-child(2) { animation-delay: 0.4s; }
+        .accordion-item:nth-child(3) { animation-delay: 0.8s; }
+        .accordion-item:hover { animation-play-state: paused; }
+        @keyframes accordionSubtleFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-4px); }
+        }
+
+        /* 手風琴展開控制 */
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.35s ease;
+        }
+        .accordion-item.active .accordion-content {
+            max-height: 360px;
+        }
+        .accordion-item.active .accordion-icon {
+            transform: rotate(180deg);
+        }
+
+        /* 頁面切換 */
+        .page-view { display: none; }
+        .page-view.active {
+            display: block;
+            animation: pageFadeIn 0.38s ease;
+        }
+        @keyframes pageFadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ==================== 5. 滑鼠拖尾亮片與點擊炸亮粉 ==================== */
+        .cursor-sparkle {
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            width: 24px;
+            height: 24px;
+            transform: translate(-50%, -50%);
+            transform-style: preserve-3d;
+            filter:
+                hue-rotate(var(--hue, 0deg))
+                saturate(1.45)
+                contrast(1.18)
+                brightness(1.15)
+                drop-shadow(0 0 6px rgba(255, 255, 255, 0.85))
+                drop-shadow(0 2px 5px rgba(0, 0, 0, 0.28));
+            animation: sequinFall 1.15s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+            user-select: none;
+        }
+        @keyframes sequinFall {
+            0% {
+                opacity: 1;
+                transform: translate(-50%, -50%) perspective(220px) scale(0.75) rotate(var(--r-start, 0deg)) rotateY(0deg);
+                filter:
+                    hue-rotate(var(--hue, 0deg))
+                    saturate(1.5)
+                    contrast(1.2)
+                    brightness(1.5)
+                    drop-shadow(0 0 8px rgba(255, 255, 255, 0.95))
+                    drop-shadow(0 2px 4px rgba(0, 0, 0, 0.22));
+            }
+            28% {
+                opacity: 1;
+                transform: translate(calc(-50% + var(--drift-x, 0px) * 0.35), calc(-50% - 10px)) perspective(220px) scale(1.08) rotate(calc(var(--r-start, 0deg) + 45deg)) rotateY(155deg);
+                filter:
+                    hue-rotate(calc(var(--hue, 0deg) + 35deg))
+                    saturate(1.65)
+                    contrast(1.28)
+                    brightness(1.85)
+                    drop-shadow(0 0 12px rgba(255, 255, 255, 1))
+                    drop-shadow(0 3px 6px rgba(0, 0, 0, 0.25));
+            }
+            65% {
+                opacity: 0.9;
+                transform: translate(calc(-50% + var(--drift-x, 0px) * 0.72), calc(-50% + 22px)) perspective(220px) scale(0.92) rotate(calc(var(--r-start, 0deg) + 115deg)) rotateY(280deg);
+            }
+            100% {
+                opacity: 0;
+                transform: translate(calc(-50% + var(--drift-x, 0px)), calc(-50% + 52px)) perspective(220px) scale(0.55) rotate(var(--r-end, 180deg)) rotateY(420deg);
+            }
+        }
+
+        .btn-confetti-particle {
+            position: fixed;
+            pointer-events: none;
+            z-index: 10000;
+            border-radius: 9999px;
+            transform: translate(-50%, -50%);
+            box-shadow: 0 0 12px 2px var(--c-glow, rgba(255, 255, 255, 0.95));
+            animation: confettiBurst var(--c-dur, 1.05s) cubic-bezier(0.12, 0.88, 0.36, 1) forwards;
+            user-select: none;
+        }
+        @keyframes confettiBurst {
+            0% {
+                opacity: 1;
+                transform: translate(-50%, -50%) scale(1.4) rotate(0deg);
+            }
+            70% { opacity: 0.95; }
+            100% {
+                opacity: 0;
+                transform: translate(calc(-50% + var(--cx, 0px)), calc(-50% + var(--cy, 0px))) scale(0.35) rotate(var(--cr, 720deg));
+            }
+        }
+
+        /* ==================== 6. 互動牆便利貼與底部流動亮片 ==================== */
+        .sticky-note {
+            position: relative;
+            padding: 1.25rem 1.15rem 1.1rem;
+            border-radius: 0.35rem 0.35rem 1.1rem 0.35rem;
+            box-shadow: 0 10px 22px rgba(0, 0, 0, 0.2), 0 2px 5px rgba(0, 0, 0, 0.12);
+            transform: rotate(var(--note-rot, -1.5deg));
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+            animation:
+                notePopIn 0.4s cubic-bezier(0.18, 0.89, 0.32, 1.28) forwards,
+                noteFloat 3.6s ease-in-out 0.4s infinite;
+            will-change: transform;
+        }
+        .sticky-note:hover {
+            animation-play-state: paused;
+            transform: rotate(0deg) translateY(-6px) scale(1.04);
+            box-shadow: 0 16px 30px rgba(0, 0, 0, 0.28);
+            z-index: 10;
+        }
+        .sticky-note::before {
+            content: '';
+            position: absolute;
+            top: -11px;
+            left: 50%;
+            transform: translateX(-50%) rotate(-2deg);
+            width: 66px;
+            height: 22px;
+            border-radius: 3px;
+            background-color: #0D0514;
+            background-image:
+                radial-gradient(circle, #FFFFFF 0.9px, transparent 1.6px),
+                radial-gradient(circle, #FF1E8A 1.1px, transparent 2px),
+                radial-gradient(circle, #FFE600 1px, transparent 1.9px),
+                radial-gradient(circle, #00F5FF 1px, transparent 1.9px),
+                radial-gradient(circle, #C84BFF 1.1px, transparent 2px),
+                linear-gradient(125deg, #FF1E8A 0%, #FFE600 22%, #00F5FF 45%, #7B2CBF 70%, #FF1E8A 100%);
+            background-size: 8px 8px, 11px 11px, 10px 10px, 12px 12px, 11px 11px, 320% 320%;
+            background-position: 0 0, 3px 5px, 6px 2px, 2px 8px, 9px 4px, 0% 50%;
+            border: 1px solid rgba(255, 255, 255, 0.85);
+            box-shadow:
+                0 3px 8px rgba(0, 0, 0, 0.22),
+                0 0 10px rgba(255, 30, 138, 0.55),
+                0 0 12px rgba(0, 245, 255, 0.45);
+            animation: frameGlitterShift 3.2s linear infinite alternate;
+        }
+        @keyframes notePopIn {
+            0% { opacity: 0; transform: scale(0.75) translateY(14px) rotate(var(--note-rot, -1.5deg)); }
+            100% { opacity: 1; transform: scale(1) translateY(0) rotate(var(--note-rot, -1.5deg)); }
+        }
+        @keyframes noteFloat {
+            0%, 100% { transform: translateY(0px) rotate(var(--note-rot, -1.5deg)); }
+            50% { transform: translateY(-7px) rotate(calc(var(--note-rot, -1.5deg) + 1.2deg)); }
+        }
+
+        .wall-floating-sequin {
+            position: absolute;
+            pointer-events: none;
+            transform: translate(-50%, -50%);
+            filter:
+                hue-rotate(var(--hue, 0deg))
+                saturate(1.45)
+                brightness(1.2)
+                drop-shadow(0 0 8px rgba(255, 255, 255, 0.85));
+            animation: wallSequinBottomFlow var(--w-dur, 5s) ease-in-out forwards;
+            user-select: none;
+        }
+        @keyframes wallSequinBottomFlow {
+            0% {
+                opacity: 0;
+                transform: translate(-50%, 0) perspective(220px) scale(0.75) rotate(var(--r-start, 0deg)) rotateY(0deg);
+            }
+            18% { opacity: 0.95; }
+            50% {
+                opacity: 1;
+                transform: translate(calc(-50% + var(--drift-x, 120px) * 0.5), var(--drift-y, -18px)) perspective(220px) scale(1.08) rotate(calc(var(--r-start, 0deg) + 140deg)) rotateY(180deg);
+            }
+            82% { opacity: 0.9; }
+            100% {
+                opacity: 0;
+                transform: translate(calc(-50% + var(--drift-x, 120px)), 12px) perspective(220px) scale(0.7) rotate(var(--r-end, 300deg)) rotateY(360deg);
+            }
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-zinc-300 selection:text-zinc-900">
+
+    <!-- 全站固定靜態：銀色雷射花朵貼紙背景 -->
+    <div class="silver-laser-bg" aria-hidden="true">
+        <div class="silver-laser-scroll-sheen" id="silver-laser-sheen"></div>
+    </div>
+
+    <!-- ==================== 1. 黏性導覽列 ==================== -->
+    <header class="glitter-nav sticky top-0 z-50 w-full px-4 sm:px-8 pt-6 sm:pt-8 pb-10 sm:pb-12">
+        <!-- 26 顆柔光與針尖閃爍星芒（分層大小交錯，呼應銀色雷射與細閃視覺） -->
+        <div class="absolute inset-0 pointer-events-none overflow-hidden" aria-hidden="true">
+            <!-- 大型柔光暈（16-22px） -->
+            <span class="nav-starburst" style="top: 66%; left: 14%; width: 16px; height: 16px; --tw-dur: 3.4s; --tw-delay: 0.5s;"></span>
+            <span class="nav-starburst" style="top: 62%; left: 39%; width: 20px; height: 20px; --tw-dur: 3.8s; --tw-delay: 0.2s;"></span>
+            <span class="nav-starburst" style="top: 18%; left: 74%; width: 18px; height: 18px; --tw-dur: 3.6s; --tw-delay: 0.4s;"></span>
+            <span class="nav-starburst" style="top: 72%; left: 89%; width: 22px; height: 22px; --tw-dur: 4.1s; --tw-delay: 0.7s;"></span>
+            <!-- 中型星芒（8-14px） -->
+            <span class="nav-starburst" style="top: 18%; left: 6%; width: 10px; height: 10px; --tw-dur: 2.6s; --tw-delay: 0s;"></span>
+            <span class="nav-starburst" style="top: 24%; left: 26%; width: 12px; height: 12px; --tw-dur: 2.9s; --tw-delay: 1.1s;"></span>
+            <span class="nav-starburst" style="top: 20%; left: 52%; width: 14px; height: 14px; --tw-dur: 2.5s; --tw-delay: 0.8s;"></span>
+            <span class="nav-starburst" style="top: 68%; left: 63%; width: 11px; height: 11px; --tw-dur: 3.1s; --tw-delay: 1.4s;"></span>
+            <span class="nav-starburst" style="top: 58%; left: 83%; width: 12px; height: 12px; --tw-dur: 2.7s; --tw-delay: 1.0s;"></span>
+            <span class="nav-starburst" style="top: 26%; left: 91%; width: 14px; height: 14px; --tw-dur: 3.2s; --tw-delay: 0.3s;"></span>
+            <span class="nav-starburst" style="top: 66%; left: 95%; width: 9px; height: 9px; --tw-dur: 2.4s; --tw-delay: 0.9s;"></span>
+            <span class="nav-starburst" style="top: 42%; left: 3%; width: 8px; height: 8px; --tw-dur: 2.8s; --tw-delay: 1.3s;"></span>
+            <span class="nav-starburst" style="top: 14%; left: 45%; width: 10px; height: 10px; --tw-dur: 3.3s; --tw-delay: 0.6s;"></span>
+            <span class="nav-starburst" style="top: 76%; left: 29%; width: 9px; height: 9px; --tw-dur: 2.9s; --tw-delay: 1.6s;"></span>
+            <span class="nav-starburst" style="top: 16%; left: 64%; width: 11px; height: 11px; --tw-dur: 3.0s; --tw-delay: 0.1s;"></span>
+            <!-- 針尖極細亮點（4-6px） -->
+            <span class="nav-starburst pinpoint" style="top: 32%; left: 10%; width: 5px; height: 5px; --tw-dur: 1.9s; --tw-delay: 0.2s;"></span>
+            <span class="nav-starburst pinpoint" style="top: 74%; left: 8%; width: 4px; height: 4px; --tw-dur: 2.2s; --tw-delay: 1.0s;"></span>
+            <span class="nav-starburst pinpoint" style="top: 12%; left: 19%; width: 6px; height: 6px; --tw-dur: 2.1s; --tw-delay: 0.7s;"></span>
+            <span class="nav-starburst pinpoint" style="top: 52%; left: 22%; width: 4px; height: 4px; --tw-dur: 1.8s; --tw-delay: 1.4s;"></span>
+            <span class="nav-starburst pinpoint" style="top: 36%; left: 34%; width: 5px; height: 5px; --tw-dur: 2.3s; --tw-delay: 0.4s;"></span>
+            <span class="nav-starburst pinpoint" style="top: 72%; left: 48%; width: 5px; height: 5px; --tw-dur: 2.0s; --tw-delay: 1.2s;"></span>
+            <span class="nav-starburst pinpoint" style="top: 28%; left: 58%; width: 4px; height: 4px; --tw-dur: 1.7s; --tw-delay: 0.5s;"></span>
+            <span class="nav-starburst pinpoint" style="top: 78%; left: 72%; width: 6px; height: 6px; --tw-dur: 2.4s; --tw-delay: 0.9s;"></span>
+            <span class="nav-starburst pinpoint" style="top: 38%; left: 79%; width: 4px; height: 4px; --tw-dur: 1.9s; --tw-delay: 1.5s;"></span>
+            <span class="nav-starburst pinpoint" style="top: 14%; left: 87%; width: 5px; height: 5px; --tw-dur: 2.2s; --tw-delay: 0.3s;"></span>
+            <span class="nav-starburst pinpoint" style="top: 48%; left: 97%; width: 5px; height: 5px; --tw-dur: 2.0s; --tw-delay: 1.1s;"></span>
+        </div>
+
+        <div class="nav-content-scrim relative z-10 max-w-7xl mx-auto px-2 py-1 flex items-center justify-between gap-4">
+            <!-- Brand Logo & Brand Text -->
+            <a href="#home" data-route="home" class="flex items-center gap-1 group shrink-0">
+                <div class="logo-float w-28 h-24 sm:w-40 sm:h-36 flex items-center justify-end group-hover:rotate-6 transition-transform">
+                    <img src="%E5%B0%8E%E8%A6%BD%E5%88%97LOGO.jpg" alt="導覽列 LOGO" class="max-w-full max-h-full object-contain drop-shadow-md scale-110 origin-right"
+                         onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');">
+                    <svg class="hidden w-20 h-20 sm:w-28 sm:h-28 text-white" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12 2l2.4 7.4h7.6l-6.2 4.5 2.4 7.4-6.2-4.5-6.2 4.5 2.4-7.4-6.2-4.5h7.6z"/>
+                    </svg>
+                </div>
+                <div>
+                    <span class="glitter-text-float font-bold text-2xl sm:text-4xl tracking-wider leading-none">little misteak</span>
+                </div>
+            </a>
+
+            <!-- 桌機版導覽按鈕 -->
+            <nav class="hidden lg:flex items-center gap-2.5" aria-label="主導覽">
+                <a href="#home" data-route="home" class="nav-btn btn-glitter px-4 py-2 rounded-full text-sm font-medium active-nav">
+                    <span class="relative z-10">首頁</span>
+                </a>
+                <a href="#about" data-route="about" class="nav-btn btn-glitter px-4 py-2 rounded-full text-sm font-medium">
+                    <span class="relative z-10">關於我</span>
+                </a>
+                <a href="#graphic" data-route="graphic" class="nav-btn btn-glitter px-4 py-2 rounded-full text-sm font-medium">
+                    <span class="relative z-10">平面作品</span>
+                </a>
+                <a href="#physical" data-route="physical" class="nav-btn btn-glitter px-4 py-2 rounded-full text-sm font-medium">
+                    <span class="relative z-10">實體物作品</span>
+                </a>
+                <a href="#photo" data-route="photo" class="nav-btn btn-glitter px-4 py-2 rounded-full text-sm font-medium">
+                    <span class="relative z-10">攝影作品</span>
+                </a>
+                <button type="button" id="sequin-toggle-btn" onclick="toggleSequinMode()" class="btn-glitter ml-1 px-4 py-2 rounded-full text-sm font-medium inline-flex items-center" title="切換滑鼠星塵亮片拖尾特效">
+                    <span id="sequin-label" class="relative z-10">亮片模式：開</span>
+                </button>
+            </nav>
+
+            <!-- 手機版漢堡選單按鈕（彩色細閃） -->
+            <button id="mobile-menu-btn" aria-label="開啟選單" class="lg:hidden glitter-pill p-2.5 rounded-2xl text-white transition hover:scale-105">
+                <svg class="w-6 h-6 relative z-10" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+                </svg>
+            </button>
+        </div>
+
+        <!-- 手機版下拉選單（彩色細閃） -->
+        <div id="mobile-menu" class="hidden lg:hidden relative z-10 mt-4 p-4 rounded-3xl glitter-pill flex flex-col gap-2">
+            <a href="#home" data-route="home" class="mobile-nav-btn btn-glitter px-4 py-2.5 rounded-2xl text-sm font-medium text-center"><span class="relative z-10">首頁</span></a>
+            <a href="#about" data-route="about" class="mobile-nav-btn btn-glitter px-4 py-2.5 rounded-2xl text-sm font-medium text-center"><span class="relative z-10">關於我</span></a>
+            <a href="#graphic" data-route="graphic" class="mobile-nav-btn btn-glitter px-4 py-2.5 rounded-2xl text-sm font-medium text-center"><span class="relative z-10">平面作品</span></a>
+            <a href="#physical" data-route="physical" class="mobile-nav-btn btn-glitter px-4 py-2.5 rounded-2xl text-sm font-medium text-center"><span class="relative z-10">實體物作品</span></a>
+            <a href="#photo" data-route="photo" class="mobile-nav-btn btn-glitter px-4 py-2.5 rounded-2xl text-sm font-medium text-center"><span class="relative z-10">攝影作品</span></a>
+            <button type="button" onclick="toggleSequinMode()" class="mobile-sequin-btn btn-glitter px-4 py-2.5 rounded-2xl text-sm font-medium text-center">
+                <span class="mobile-sequin-label relative z-10">亮片模式：開</span>
+            </button>
+        </div>
+
+        <!-- 導覽列底部無文字彩色細閃跑馬燈（20px 高、28s 由左向右） -->
+        <div class="nav-glitter-marquee" aria-hidden="true">
+            <div class="nav-glitter-marquee-track"></div>
+        </div>
+    </header>
+
+    <!-- ==================== 主要內容容器 ==================== -->
+    <main class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+
+        <!-- ========================================================= -->
+        <!-- 頁面 1: 首頁 -->
+        <!-- ========================================================= -->
+        <section id="view-home" class="page-view active space-y-16 sm:space-y-20">
+            <!-- Hero 主視覺區 -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center pt-2">
+                <div class="lg:col-span-5 space-y-6 text-center lg:text-left block-float float-delay-1">
+                    <div class="glitter-pill inline-flex items-center px-5 py-2 rounded-full text-sm font-bold tracking-wide">
+                        <span class="relative z-10">歡迎來到奇思妙想設計宇宙</span>
+                    </div>
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold text-white leading-tight tracking-tight drop-shadow-[0_2px_12px_rgba(0,0,0,0.85)]">
+                        <span class="text-white">將妙想化作設計</span>
+                    </h1>
+                    <p class="text-zinc-100 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 font-medium leading-relaxed drop-shadow-[0_2px_8px_rgba(0,0,0,0.85)]">
+                        或許我就是你在找的設計師
+                    </p>
+                    <div class="flex flex-wrap justify-center lg:justify-start gap-4 pt-2">
+                        <a href="#about" data-route="about" class="nav-btn btn-glitter px-8 py-3.5 rounded-full font-medium text-base inline-flex items-center gap-2">
+                            <span class="relative z-10">認識設計師</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Hero 右側 4:3 主視覺卡片 -->
+                <div class="lg:col-span-7 flex justify-center">
+                    <div class="relative w-full aspect-[4/3] rounded-[2.5rem] glass-card float-delay-2 p-3">
+                        <div class="w-full h-full rounded-[2rem] overflow-hidden bg-gradient-to-br from-zinc-100 via-zinc-50 to-zinc-200 flex flex-col items-center justify-center text-center border-2 border-dashed border-zinc-300 cursor-pointer hover:brightness-98 transition"
+                             onclick="openTemplateModal('首頁主視覺圖片', '檔案名稱：首頁-主視覺圖片.jpg\n說明：請將此圖片與 index.html 放在同一資料夾即可正常顯示。')">
+                            <img src="%E9%A6%96%E9%A0%81-%E4%B8%BB%E8%A6%96%E8%A6%BA%E5%9C%96%E7%89%87.jpg" alt="首頁主視覺圖片"
+                                 class="w-full h-full object-cover bg-white"
+                                 onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');">
+                            <div class="hidden flex-col items-center justify-center text-center p-6">
+                                <span class="px-4 py-1 rounded-full bg-white/95 text-dream-700 text-xs font-medium mb-2 shadow-sm">尚未找到本地圖片</span>
+                                <p class="text-dream-900 font-bold text-base">首頁-主視覺圖片.jpg</p>
+                                <p class="text-dream-700/80 text-xs mt-1">請將圖片放在與 index.html 同一資料夾</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 概念影片預覽區 -->
+            <div class="glass-card float-delay-3 rounded-[2rem] p-6 sm:p-8 lg:p-10 space-y-6">
+                <div class="text-center max-w-2xl mx-auto space-y-2">
+                    <h2 class="text-2xl sm:text-3xl font-bold text-dream-900">little misteak 概念影片預覽</h2>
+                </div>
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-7 rounded-3xl overflow-hidden bg-zinc-900 border-2 border-zinc-300 shadow-lg aspect-video relative flex items-center justify-center">
+                        <iframe class="w-full h-full border-0" width="560" height="315" src="https://www.youtube-nocookie.com/embed/M4l-UUUZu8U?si=aRYJdLQFGp72ox3g" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                    </div>
+                    <div class="lg:col-span-5 space-y-4">
+                        <p class="text-dream-800 text-sm sm:text-base leading-relaxed whitespace-pre-line">這是我好久以前為自己作品帳號製作的概念影片!做法非常土炮，完完全全用熱情發電哈哈哈~(使用愛筆思畫和inShot)
+
+是錯是對，真的有標準答案嗎?
+錯的能是對的，對的能是錯的嗎?</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 設計能力與服務項目（手風琴選單） -->
+            <div class="glass-card float-delay-4 rounded-[2rem] p-6 sm:p-8 lg:p-10 space-y-6">
+                <div class="text-center max-w-2xl mx-auto space-y-2">
+                    <h2 class="text-2xl sm:text-3xl font-bold text-dream-900">設計能力與服務項目</h2>
+                </div>
+                <div class="space-y-3 max-w-3xl mx-auto">
+                    <div class="accordion-item active rounded-2xl bg-white/95 border border-dream-200 overflow-hidden shadow-sm">
+                        <button type="button" onclick="toggleAccordion(this)" class="w-full px-6 py-4 flex items-center justify-between text-left font-bold text-dream-900 hover:bg-dream-50 transition">
+                            <span>01. 平面視覺</span>
+                            <svg class="accordion-icon w-5 h-5 text-dream-600 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+                            </svg>
+                        </button>
+                        <div class="accordion-content">
+                            <p class="px-6 pb-5 text-sm sm:text-base text-dream-800 leading-relaxed">涵蓋品牌 Logo、名片、海報視覺、社群系列圖與插畫應用。以清晰的資訊層級與獨特的美學，建立鮮明的品牌記憶點。</p>
+                        </div>
+                    </div>
+                    <div class="accordion-item rounded-2xl bg-white/95 border border-dream-200 overflow-hidden shadow-sm">
+                        <button type="button" onclick="toggleAccordion(this)" class="w-full px-6 py-4 flex items-center justify-between text-left font-bold text-dream-900 hover:bg-dream-50 transition">
+                            <span>02. 實體物設計</span>
+                            <svg class="accordion-icon w-5 h-5 text-dream-600 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+                            </svg>
+                        </button>
+                        <div class="accordion-content">
+                            <p class="px-6 pb-5 text-sm sm:text-base text-dream-800 leading-relaxed">以縫紉結合多媒材，為自己的生活環境增添不一樣的美。</p>
+                        </div>
+                    </div>
+                    <div class="accordion-item rounded-2xl bg-white/95 border border-dream-200 overflow-hidden shadow-sm">
+                        <button type="button" onclick="toggleAccordion(this)" class="w-full px-6 py-4 flex items-center justify-between text-left font-bold text-dream-900 hover:bg-dream-50 transition">
+                            <span>03. 風格攝影與影像敘事</span>
+                            <svg class="accordion-icon w-5 h-5 text-dream-600 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+                            </svg>
+                        </button>
+                        <div class="accordion-content">
+                            <p class="px-6 pb-5 text-sm sm:text-base text-dream-800 leading-relaxed">擅長發覺生活中的美，著重人物故事感。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- 頁面 2: 關於我 -->
+        <!-- ========================================================= -->
+        <section id="view-about" class="page-view space-y-10">
+            <div class="text-center max-w-2xl mx-auto space-y-2 block-float float-delay-1">
+                <h2 class="text-3xl sm:text-4xl font-bold text-white drop-shadow-[0_2px_12px_rgba(0,0,0,0.85)]">關於我</h2>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                <!-- 形象照 -->
+                <div class="lg:col-span-5 glass-card float-delay-2 rounded-[2rem] p-5">
+                    <div class="aspect-[4/5] rounded-3xl overflow-hidden bg-gradient-to-br from-zinc-100 to-zinc-200 border-2 border-dashed border-zinc-300 flex flex-col items-center justify-center text-center cursor-pointer hover:brightness-98 transition"
+                         onclick="openTemplateModal('設計師形象照', '檔案名稱：關於我-圖片.jpg\n建議尺寸：800 × 1000 px (直式 4:5)\n說明：請將此圖片與 index.html 放在同一資料夾即可正常顯示。')">
+                        <img src="%E9%97%9C%E6%96%BC%E6%88%91-%E5%9C%96%E7%89%87.jpg" alt="設計師個人形象照"
+                             class="w-full h-full object-cover"
+                             onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');">
+                        <div class="hidden flex-col items-center justify-center text-center p-6">
+                            <svg class="w-20 h-20 text-zinc-400 mb-3" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z"/>
+                            </svg>
+                            <span class="px-3.5 py-1 rounded-full bg-white text-dream-700 text-xs font-medium shadow-sm">尚未找到本地圖片</span>
+                            <p class="text-sm text-dream-900 font-bold mt-2">關於我-圖片.jpg</p>
+                            <p class="text-xs text-dream-700 mt-1">請將圖片放在與 index.html 同一資料夾</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 自我介紹與技能 -->
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="glass-card float-delay-3 rounded-[2rem] p-6 sm:p-8 space-y-4">
+                        <h3 class="text-xl sm:text-2xl font-bold text-dream-900">張軒</h3>
+                        <p class="text-dream-800 text-sm sm:text-base leading-relaxed whitespace-pre-line">Hi~不知道你是誰，但是你好~
+Based in Taiwan!
+
+我的名字叫做little misteak，這個名字的來由是我常常覺得自己有很多缺點，也常常犯錯，但這些小小的錯誤看似負面卻實則造就了我，這讓我去思考缺點或許也可以是美麗的、美好的，甚至也可以是優點。我一直都對美感有一定的敏銳度，除了數位影像處理、設計，我對衣服也很有興趣!由於高中是就讀縫紉相關科系，所以會車縫。平面設計最吸引我的地方是它必須在非常有限的一個畫面，在看到的那一瞬間去傳遞、打動到觀眾，看似沒有到很複雜的畫面，也需要大量的思考來達到訊息最大化的傳遞，這是我覺得最迷人的地方，好的設計總叫人佩服得五體投地、自嘆不如。
+
+Mistake會打成misteak是因為我之前喜歡的藝人在直播的時候，聽見其他人說mistake，就自己默默地在旁邊說steak。這促成了我將兩個詞合併成misteak，字意是錯誤，拼法也錯誤，成了一個微妙的單字。</p>
+                        <div class="pt-3 border-t border-dream-200/70 space-y-3">
+                            <p class="text-sm text-dream-800 font-medium">
+                                <span id="contact-email" class="text-dream-900 font-bold">emma100240@gmail.com</span>
+                            </p>
+                            <div class="flex flex-wrap items-center gap-3">
+                                <button type="button" onclick="copyEmail()" class="btn-glitter px-6 py-2.5 rounded-full text-sm font-medium inline-flex items-center gap-2">
+                                    <span class="relative z-10">複製聯絡信箱</span>
+                                </button>
+                                <span id="copy-feedback" class="text-sm font-medium text-emerald-700 hidden">✓ 已複製到剪貼簿</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="glass-card float-delay-4 rounded-[2rem] p-6 sm:p-8 space-y-4">
+                        <h3 class="text-lg sm:text-xl font-bold text-dream-900">專長與技能</h3>
+                        <ul class="space-y-3 text-sm sm:text-base text-dream-800">
+                            <li>Illustrator、Photoshop、Lightroom</li>
+                            <li>+異材質運用 +亮色搭配 +基礎縫紉 +跳脫思考</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- 頁面 3: 平面作品 -->
+        <!-- ========================================================= -->
+        <section id="view-graphic" class="page-view space-y-10">
+            <div class="text-center max-w-2xl mx-auto space-y-2 block-float float-delay-1">
+                <h2 class="text-3xl sm:text-4xl font-bold text-white drop-shadow-[0_2px_12px_rgba(0,0,0,0.85)]">平面作品</h2>
+            </div>
+            <div id="carousel-graphic" class="space-y-10"></div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- 頁面 4: 實體物作品 -->
+        <!-- ========================================================= -->
+        <section id="view-physical" class="page-view space-y-10">
+            <div class="text-center max-w-2xl mx-auto space-y-2 block-float float-delay-1">
+                <h2 class="text-3xl sm:text-4xl font-bold text-white drop-shadow-[0_2px_12px_rgba(0,0,0,0.85)]">實體物作品</h2>
+            </div>
+            <div id="carousel-physical" class="space-y-10"></div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- 頁面 5: 攝影作品 -->
+        <!-- ========================================================= -->
+        <section id="view-photo" class="page-view space-y-10">
+            <div class="text-center max-w-2xl mx-auto space-y-2 block-float float-delay-1">
+                <h2 class="text-3xl sm:text-4xl font-bold text-white drop-shadow-[0_2px_12px_rgba(0,0,0,0.85)]">攝影作品</h2>
+            </div>
+            <div id="carousel-photo" class="space-y-10"></div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- 每頁最下方共用：奇思妙想互動牆 -->
+        <!-- ========================================================= -->
+        <section id="interaction-wall" class="mt-16 sm:mt-20 relative overflow-hidden rounded-[2rem] glass-card float-delay-5 p-6 sm:p-8 lg:p-10 border-2 border-white/95">
+            <!-- 底部持續流動的 3D 造型亮片圖層 -->
+            <div id="wall-sequin-layer" class="absolute inset-0 overflow-hidden pointer-events-none z-0" aria-hidden="true"></div>
+
+            <div class="relative z-10 space-y-8">
+                <div class="text-center max-w-2xl mx-auto space-y-2">
+                    <h2 class="text-2xl sm:text-3xl font-bold text-dream-900">奇思妙想互動牆</h2>
+                    <p class="text-sm sm:text-base text-dream-800">留下你的稱呼與想說的話，貼上一張專屬便利貼吧！</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                    <!-- 左側：留言表單 -->
+                    <form id="wall-form" onsubmit="submitWallNote(event)" class="lg:col-span-4 bg-white/95 backdrop-blur-md rounded-3xl p-5 sm:p-6 border border-dream-200 shadow-lg space-y-4">
+                        <div class="space-y-1.5">
+                            <label for="wall-name" class="block text-sm font-bold text-dream-900">你的稱呼</label>
+                            <input id="wall-name" type="text" maxlength="20" required placeholder="例如：路過的設計師、小明"
+                                   class="w-full px-4 py-2.5 rounded-2xl bg-dream-50 border border-dream-300 text-dream-900 text-sm focus:outline-none focus:ring-2 focus:ring-zinc-900 transition">
+                        </div>
+                        <div class="space-y-1.5">
+                            <label for="wall-message" class="block text-sm font-bold text-dream-900">想分享的話</label>
+                            <textarea id="wall-message" rows="4" maxlength="120" required placeholder="寫下你的想法、靈感或鼓勵..."
+                                      class="w-full px-4 py-2.5 rounded-2xl bg-dream-50 border border-dream-300 text-dream-900 text-sm focus:outline-none focus:ring-2 focus:ring-zinc-900 transition resize-none"></textarea>
+                        </div>
+                        <button type="submit" class="btn-glitter w-full px-6 py-3 rounded-full text-sm font-bold inline-flex items-center justify-center">
+                            <span class="relative z-10">貼上便利貼</span>
+                        </button>
+                    </form>
+
+                    <!-- 右側：便利貼展示牆（黑底白字） -->
+                    <div id="wall-notes-container" class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 min-h-[220px] items-start">
+                        <div class="sticky-note" style="background: #18181B; --note-rot: -2.2deg;">
+                            <p class="text-sm text-white leading-relaxed whitespace-pre-line break-words">亮片拖尾跟細閃畫框太可愛了，整個網站很有個人風格！</p>
+                            <div class="mt-3 pt-2 border-t border-white/20 text-xs font-bold text-zinc-300 text-right">— little misteak</div>
+                        </div>
+                        <div class="sticky-note" style="background: #09090B; --note-rot: 1.8deg;">
+                            <p class="text-sm text-white leading-relaxed whitespace-pre-line break-words">歡迎你在左邊寫下任何想法，一起把這面牆貼滿吧～</p>
+                            <div class="mt-3 pt-2 border-t border-white/20 text-xs font-bold text-zinc-300 text-right">— 奇思妙想宇宙</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================== 頁尾 (Footer) ==================== -->
+    <footer class="glitter-footer relative z-10 mt-14 block-float float-delay-2">
+        <!-- 頂部彩色細閃跑馬燈（20px 高、28s 由左向右，與導覽列完全相同） -->
+        <div class="footer-glitter-bar" aria-hidden="true">
+            <div class="nav-glitter-marquee-track"></div>
+        </div>
+
+        <!-- 頁尾柔光閃爍星芒 -->
+        <div class="absolute inset-0 pointer-events-none overflow-hidden" aria-hidden="true">
+            <span class="nav-starburst" style="top: 22%; left: 7%; width: 12px; height: 12px; --tw-dur: 2.9s; --tw-delay: 0.2s;"></span>
+            <span class="nav-starburst pinpoint" style="top: 68%; left: 16%; width: 5px; height: 5px; --tw-dur: 2.1s; --tw-delay: 0.8s;"></span>
+            <span class="nav-starburst" style="top: 28%; left: 42%; width: 16px; height: 16px; --tw-dur: 3.5s; --tw-delay: 0.4s;"></span>
+            <span class="nav-starburst pinpoint" style="top: 72%; left: 56%; width: 5px; height: 5px; --tw-dur: 2.3s; --tw-delay: 1.1s;"></span>
+            <span class="nav-starburst" style="top: 24%; left: 76%; width: 14px; height: 14px; --tw-dur: 3.2s; --tw-delay: 0.6s;"></span>
+            <span class="nav-starburst pinpoint" style="top: 64%; left: 88%; width: 6px; height: 6px; --tw-dur: 2.0s; --tw-delay: 0.9s;"></span>
+        </div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-14">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center text-center md:text-left">
+                <div class="md:col-span-8 space-y-4">
+                    <div class="flex flex-wrap items-center justify-center md:justify-start gap-3">
+                        <span class="glitter-pill inline-flex items-center px-4 py-1 rounded-full text-xs font-bold tracking-wider">
+                            <span class="relative z-10">聯絡資訊</span>
+                        </span>
+                        <span class="glitter-text-float font-bold text-2xl sm:text-3xl tracking-wider leading-none">little misteak</span>
+                    </div>
+                    <div class="flex flex-wrap items-center justify-center md:justify-start gap-3.5 pt-1">
+                        <a href="tel:0963608293" class="btn-glitter px-6 py-3 rounded-full text-sm sm:text-base font-bold inline-flex items-center gap-2.5 tracking-wide">
+                            <svg class="w-4 h-4 relative z-10 text-zinc-200" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"/>
+                            </svg>
+                            <span class="relative z-10">0963608293</span>
+                        </a>
+                        <a href="mailto:emma100240@gmail.com" class="btn-glitter px-6 py-3 rounded-full text-sm sm:text-base font-bold inline-flex items-center gap-2.5 tracking-wide">
+                            <svg class="w-4 h-4 relative z-10 text-zinc-200" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75"/>
+                            </svg>
+                            <span class="relative z-10">emma100240@gmail.com</span>
+                        </a>
+                    </div>
+                </div>
+                <div class="md:col-span-4 md:text-right space-y-2">
+                    <p class="text-xs sm:text-sm text-zinc-300/90 font-medium">© 2026 little misteak. All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== 作品詳情燈箱 (Template Modal) ==================== -->
+    <div id="template-modal" class="fixed inset-0 z-[100] hidden items-center justify-center bg-zinc-950/60 backdrop-blur-sm p-4" onclick="closeTemplateModal()">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-dream-200 space-y-4" onclick="event.stopPropagation()">
+            <div class="flex items-start justify-between gap-4">
+                <h3 id="modal-title" class="text-xl font-bold text-dream-900">作品詳情</h3>
+                <button type="button" onclick="closeTemplateModal()" aria-label="關閉視窗" class="w-8 h-8 rounded-full bg-dream-100 hover:bg-dream-200 text-dream-700 flex items-center justify-center font-bold transition">✕</button>
+            </div>
+            <p id="modal-desc" class="text-sm sm:text-base text-dream-800 whitespace-pre-line leading-relaxed max-h-[60vh] overflow-y-auto"></p>
+            <div class="pt-2 flex justify-end">
+                <button type="button" onclick="closeTemplateModal()" class="btn-glitter px-5 py-2 rounded-full text-sm font-medium"><span class="relative z-10">關閉</span></button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 1. 路由與頁面切換
+        const routes = ['home', 'about', 'graphic', 'physical', 'photo'];
+
+        function navigateTo(route, updateHash = true) {
+            const targetRoute = routes.includes(route) ? route : 'home';
+
+            document.querySelectorAll('.page-view').forEach(view => {
+                view.classList.toggle('active', view.id === `view-${targetRoute}`);
+            });
+
+            document.querySelectorAll('a[data-route]').forEach(btn => {
+                btn.classList.toggle('active-nav', btn.dataset.route === targetRoute);
+            });
+
+            const mobileMenu = document.getElementById('mobile-menu');
+            if (mobileMenu) mobileMenu.classList.add('hidden');
+
+            if (updateHash && window.location.hash !== `#${targetRoute}`) {
+                try {
+                    history.pushState(null, '', `#${targetRoute}`);
+                } catch (err) {
+                    window.location.hash = targetRoute;
+                }
+            }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function syncPageFromHash() {
+            const rawHash = window.location.hash.replace('#', '');
+            const params = new URLSearchParams(window.location.search);
+            const route = routes.includes(rawHash)
+                ? rawHash
+                : (routes.includes(params.get('page')) ? params.get('page') : 'home');
+            navigateTo(route, false);
+        }
+
+        window.addEventListener('hashchange', syncPageFromHash);
+        window.addEventListener('popstate', syncPageFromHash);
+
+        document.addEventListener('click', (e) => {
+            const link = e.target.closest('a[data-route]');
+            if (!link) return;
+            e.preventDefault();
+            navigateTo(link.dataset.route);
+        });
+
+        document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        });
+
+        // 2. 手風琴選單
+        function toggleAccordion(btn) {
+            const item = btn.closest('.accordion-item');
+            const isActive = item.classList.contains('active');
+            document.querySelectorAll('.accordion-item').forEach(el => el.classList.remove('active'));
+            if (!isActive) item.classList.add('active');
+        }
+
+        // 3. 複製聯絡信箱（使用 execCommand 相容 iframe 環境）
+        function copyEmail() {
+            const emailText = document.getElementById('contact-email').textContent.trim();
+            const tempInput = document.createElement('textarea');
+            tempInput.value = emailText;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+
+            const feedback = document.getElementById('copy-feedback');
+            feedback.classList.remove('hidden');
+            setTimeout(() => feedback.classList.add('hidden'), 2500);
+        }
+
+        // 4. 燈箱提示
+        function openTemplateModal(title, desc) {
+            document.getElementById('modal-title').textContent = title;
+            document.getElementById('modal-desc').textContent = desc;
+            const modal = document.getElementById('template-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeTemplateModal() {
+            const modal = document.getElementById('template-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // 5. 作品資料與輪播（套用彩色細閃 .glitter-frame 與交錯浮動）
+        const portfolioProjects = {
+            graphic: [
+                {
+                    id: 'graphic-letter',
+                    title: 'no reason letter',
+                    desc: '很喜歡那種邊框很浮誇的信紙，所以自己作了一個Justin Bieber版本的哈哈哈，我還真的有寫給朋友們~\n\n我一直都有寫信或是卡片給身邊的人的習慣，這次自己作了自己的信紙，甚是滿意!\n\n信紙是在2025/1/7完成的!',
+                    bg: 'from-zinc-100 via-zinc-50 to-zinc-200',
+                    slides: [
+                        { label: 'no reason letter', file: '平面作品-no reason letter-作品圖片.jpg' }
+                    ]
+                },
+                {
+                    id: 'graphic-left-handed',
+                    title: '左撇子女孩',
+                    desc: '因為看完電影《左撇子女孩》覺得很喜歡，所以決定自己設計一款~',
+                    bg: 'from-zinc-100 via-zinc-50 to-zinc-200',
+                    slides: [
+                        { label: '海報 1', file: '平面作品-左撇子女孩-作品海報1.jpg' },
+                        { label: '海報 2', file: '平面作品-左撇子女孩-作品海報2.jpg' },
+                        { label: '海報 3', file: '平面作品-左撇子女孩-作品海報3.jpg' }
+                    ]
+                },
+                {
+                    id: 'graphic-mothers-day',
+                    title: '母親節卡片',
+                    desc: '會做這個是因為母親節快到了，加上想練習一些網路上存的效果~\n\n卡片是在2024/5/10完成的!',
+                    bg: 'from-zinc-100 via-zinc-50 to-zinc-200',
+                    slides: [
+                        { label: '卡片 1', file: '平面作品-母親節卡片-作品圖片1.jpg' },
+                        { label: '卡片 2', file: '平面作品-母親節卡片-作品圖片2.jpg' },
+                        { label: '卡片 3', file: '平面作品-母親節卡片-作品圖片3.jpg' }
+                    ]
+                }
+            ],
+            physical: [
+                {
+                    id: 'physical-clock',
+                    title: '時鐘',
+                    desc: '之前買了一個二手時鐘來改造，我對成果甚是滿意~',
+                    bg: 'from-zinc-100 via-zinc-50 to-zinc-200',
+                    slides: [
+                        { label: '成品照 1', file: '實體物作品-時鐘-成品照1.jpg' },
+                        { label: '成品照 2', file: '實體物作品-時鐘-成品照2.jpg' },
+                        { label: '成品照 3', file: '實體物作品-時鐘-成品照5.jpg' }
+                    ]
+                },
+                {
+                    id: 'physical-table',
+                    title: '桌子',
+                    desc: '意外碰到要閉店的早餐店，撿了一個早餐桌面來改造，這目前是我的梳妝台。',
+                    bg: 'from-zinc-100 via-zinc-50 to-zinc-200',
+                    slides: [
+                        { label: '成品照 1', file: '實體物作品-桌子-成品照1.jpg' },
+                        { label: '成品照 2', file: '實體物作品-桌子-成品照2.jpg' },
+                        { label: '成品照 3', file: '實體物作品-桌子-成品照3.jpg' }
+                    ]
+                }
+            ],
+            photo: [
+                {
+                    id: 'photo-project',
+                    title: 'PROJECT PROJECT',
+                    desc: '現在的模樣是由以往的自己所構築而成\n走過的痕跡必會映照在自己身上\n過去的片段雖然觸摸不到\n卻在記憶深暗處清晰可見',
+                    bg: 'from-zinc-100 via-zinc-50 to-zinc-200',
+                    slides: [
+                        { label: '照片 1', file: '攝影作品-PROJECT PROJECT-照片3.jpg' },
+                        { label: '照片 2', file: '攝影作品-PROJECT PROJECT-照片5.jpg' },
+                        { label: '照片 3', file: '攝影作品-PROJECT PROJECT-照片6.jpg' }
+                    ]
+                },
+                {
+                    id: 'photo-fabric',
+                    title: '五花八門',
+                    desc: '永樂布行裡不只有五花八門的布料，也還有五花八門的人。',
+                    bg: 'from-zinc-100 via-zinc-50 to-zinc-200',
+                    slides: [
+                        { label: '照片 1', file: '攝影作品-五花八門-照片1.jpg' },
+                        { label: '照片 2', file: '攝影作品-五花八門-照片5.jpg' }
+                    ]
+                },
+                {
+                    id: 'photo-climb',
+                    title: '禁止攀爬',
+                    desc: '頑皮的姊妹花在標有禁止攀爬字樣的欄杆上爬上爬下，好奇地觀察著城市中的一角。',
+                    bg: 'from-zinc-100 via-zinc-50 to-zinc-200',
+                    slides: [
+                        { label: '照片 1', file: '攝影作品-禁止攀爬-照片4.jpg' },
+                        { label: '照片 2', file: '攝影作品-禁止攀爬-照片6.jpg' }
+                    ]
+                }
+            ]
+        };
+
+        class ProjectCarousel {
+            constructor(containerId, project, delayClass) {
+                this.containerId = containerId;
+                this.container = document.getElementById(containerId);
+                this.project = project;
+                this.delayClass = delayClass || 'float-delay-2';
+                this.index = 0;
+                this.render();
+            }
+
+            render() {
+                const { title, desc, bg, slides } = this.project;
+                const current = slides[this.index];
+                const hasMultiple = slides.length > 1;
+                const safeDesc = desc.replace(/\n/g, '\\n').replace(/'/g, "\\'");
+
+                const mediaContent = `
+                    <img src="${encodeURI(current.file)}" alt="${title} - ${current.label}"
+                         class="max-h-full max-w-full object-contain rounded-2xl shadow-md"
+                         onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');">
+                    <div class="hidden flex-col items-center justify-center text-center p-4">
+                        <span class="px-4 py-1 rounded-full bg-white/95 text-dream-700 text-xs font-medium mb-3 shadow-sm">
+                            [${this.index + 1} / ${slides.length}] 尚未找到本地圖片
+                        </span>
+                        <h3 class="text-xl sm:text-3xl font-bold text-dream-900">${title}</h3>
+                        <p class="text-xs sm:text-sm text-dream-700 mt-2">請將檔案與 index.html 放在同一資料夾：${current.file}</p>
+                    </div>
+                `;
+
+                const navButtons = hasMultiple ? `
+                    <button type="button" onclick="event.stopPropagation(); carousels['${this.containerId}'].prev()" aria-label="上一張"
+                            class="absolute left-3 sm:left-5 top-1/2 -translate-y-1/2 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-white/90 hover:bg-white text-dream-800 shadow-lg flex items-center justify-center font-bold text-xl transition">
+                        ‹
+                    </button>
+                    <button type="button" onclick="event.stopPropagation(); carousels['${this.containerId}'].next()" aria-label="下一張"
+                            class="absolute right-3 sm:right-5 top-1/2 -translate-y-1/2 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-white/90 hover:bg-white text-dream-800 shadow-lg flex items-center justify-center font-bold text-xl transition">
+                        ›
+                    </button>
+                ` : '';
+
+                const dotsBar = hasMultiple ? `
+                    <div class="flex flex-wrap items-center justify-between gap-4 px-1">
+                        <div class="flex items-center gap-2">
+                            ${slides.map((_, i) => `
+                                <button type="button" onclick="carousels['${this.containerId}'].goTo(${i})" aria-label="切換至第 ${i + 1} 張"
+                                        class="h-2.5 rounded-full transition-all ${i === this.index ? 'w-8 bg-zinc-900' : 'w-2.5 bg-zinc-300 hover:bg-zinc-400'}">
+                                </button>
+                            `).join('')}
+                        </div>
+                        <span class="text-xs font-medium text-dream-700">${this.index + 1} / ${slides.length} · 點擊圖片可查看詳情</span>
+                    </div>
+                ` : `
+                    <div class="flex items-center justify-end px-1">
+                        <span class="text-xs font-medium text-dream-700">點擊圖片可查看詳情</span>
+                    </div>
+                `;
+
+                this.container.innerHTML = `
+                    <div class="glass-card ${this.delayClass} rounded-[2rem] p-4 sm:p-6 lg:p-8 space-y-5">
+                        <div class="glitter-frame">
+                            <div class="relative rounded-2xl overflow-hidden aspect-[16/10] sm:aspect-[16/9] bg-gradient-to-br ${bg} flex flex-col items-center justify-center text-center p-4 sm:p-6 cursor-pointer"
+                                 onclick="openTemplateModal('${title}', '${current.file}\\n\\n${safeDesc}')">
+                                ${mediaContent}
+                                ${navButtons}
+                            </div>
+                        </div>
+                        ${dotsBar}
+                        <div class="pt-4 border-t border-dream-200/70 space-y-2">
+                            <h3 class="font-bold text-xl sm:text-2xl text-dream-900">${title}</h3>
+                            <p class="text-sm sm:text-base text-dream-800 whitespace-pre-line leading-relaxed">${desc}</p>
+                        </div>
+                    </div>
+                `;
+            }
+
+            prev() {
+                this.index = (this.index - 1 + this.project.slides.length) % this.project.slides.length;
+                this.render();
+            }
+
+            next() {
+                this.index = (this.index + 1) % this.project.slides.length;
+                this.render();
+            }
+
+            goTo(idx) {
+                this.index = idx;
+                this.render();
+            }
+        }
+
+        const carousels = {};
+
+        function renderProjectCarousels(sectionId, projects) {
+            const sectionContainer = document.getElementById(sectionId);
+            const delays = ['float-delay-2', 'float-delay-3', 'float-delay-4'];
+            sectionContainer.innerHTML = projects.map(p => `<div id="carousel-${p.id}"></div>`).join('');
+            projects.forEach((p, idx) => {
+                carousels[`carousel-${p.id}`] = new ProjectCarousel(`carousel-${p.id}`, p, delays[idx % delays.length]);
+            });
+        }
+
+        // 6. 滑鼠拖尾 3D 造型亮片
+        let sequinModeEnabled = true;
+        let lastSparkleTime = 0;
+
+        const sequinSvgs = [
+            `<svg viewBox="0 0 36 28" width="100%" height="100%"><defs><linearGradient id="sqBow" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#D8F3FF"/><stop offset="45%" stop-color="#FBCFE8"/><stop offset="100%" stop-color="#E879F9"/></linearGradient></defs><path d="M18 14 C12 4, 2 5, 3 14 C2 23, 12 24, 18 14 Z M18 14 C24 4, 34 5, 33 14 C34 23, 24 24, 18 14 Z" fill="url(#sqBow)" stroke="rgba(255,255,255,0.75)" stroke-width="0.8"/><circle cx="15.5" cy="14" r="1.2" fill="rgba(255,255,255,0.85)"/><circle cx="20.5" cy="14" r="1.2" fill="rgba(255,255,255,0.85)"/></svg>`,
+            `<svg viewBox="0 0 34 30" width="100%" height="100%"><defs><linearGradient id="sqBfly" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FFF1F2"/><stop offset="55%" stop-color="#FBCFE8"/><stop offset="100%" stop-color="#F472B6"/></linearGradient></defs><path d="M17 13 C12 3, 2 4, 5 14 C7 19, 13 18, 17 15 C21 18, 27 19, 29 14 C32 4, 22 3, 17 13 Z M17 15 C11 16, 6 22, 10 26 C13 28, 16 23, 17 19 C18 23, 21 28, 24 26 C28 22, 23 16, 17 15 Z" fill="url(#sqBfly)" stroke="rgba(255,255,255,0.8)" stroke-width="0.7"/><circle cx="17" cy="12.5" r="1.1" fill="rgba(255,255,255,0.9)"/></svg>`,
+            `<svg viewBox="0 0 28 28" width="100%" height="100%"><defs><radialGradient id="sqGold"><stop offset="0%" stop-color="#FEF08A"/><stop offset="65%" stop-color="#EAB308"/><stop offset="100%" stop-color="#A16207"/></radialGradient></defs><path d="M14 2 C17 2, 18 7, 15.5 10.5 C19 8, 24 9, 24.5 12 C25 15, 20 16, 17 15 C20 18, 19.5 23, 17 24.5 C14.5 26, 13 21, 14 17.5 C12 21, 8 24, 6 22 C4 20, 7 16, 10.5 14.5 C6.5 14.5, 3 12, 4 9.5 C5 7, 9.5 8.5, 12 10.5 C10 6.5, 11 2, 14 2 Z" fill="url(#sqGold)"/><circle cx="14" cy="14" r="1.6" fill="rgba(255,255,255,0.85)"/></svg>`,
+            `<svg viewBox="0 0 28 28" width="100%" height="100%"><defs><radialGradient id="sqGreen"><stop offset="0%" stop-color="#86EFAC"/><stop offset="60%" stop-color="#16A34A"/><stop offset="100%" stop-color="#14532D"/></radialGradient></defs><path d="M14 2 C17 2, 18 7, 15.5 10.5 C19 8, 24 9, 24.5 12 C25 15, 20 16, 17 15 C20 18, 19.5 23, 17 24.5 C14.5 26, 13 21, 14 17.5 C12 21, 8 24, 6 22 C4 20, 7 16, 10.5 14.5 C6.5 14.5, 3 12, 4 9.5 C5 7, 9.5 8.5, 12 10.5 C10 6.5, 11 2, 14 2 Z" fill="url(#sqGreen)"/><circle cx="14" cy="14" r="1.6" fill="rgba(255,255,255,0.8)"/></svg>`,
+            `<svg viewBox="0 0 28 26" width="100%" height="100%"><defs><linearGradient id="sqShellP" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#F9A8D4"/><stop offset="50%" stop-color="#DB2777"/><stop offset="100%" stop-color="#831843"/></linearGradient></defs><path d="M14 22 C5 22, 2 14, 5 7 C8 3, 20 3, 23 7 C26 14, 23 22, 14 22 Z" fill="url(#sqShellP)"/><path d="M14 20 L8 7 M14 20 L14 5 M14 20 L20 7" stroke="rgba(255,255,255,0.45)" stroke-width="1"/><circle cx="14" cy="19.5" r="1.2" fill="rgba(255,255,255,0.85)"/></svg>`,
+            `<svg viewBox="0 0 28 26" width="100%" height="100%"><defs><linearGradient id="sqShellB" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#93C5FD"/><stop offset="50%" stop-color="#1D4ED8"/><stop offset="100%" stop-color="#1E3A8A"/></linearGradient></defs><path d="M14 22 C5 22, 2 14, 5 7 C8 3, 20 3, 23 7 C26 14, 23 22, 14 22 Z" fill="url(#sqShellB)"/><path d="M14 20 L8 7 M14 20 L14 5 M14 20 L20 7" stroke="rgba(255,255,255,0.45)" stroke-width="1"/><circle cx="14" cy="19.5" r="1.2" fill="rgba(255,255,255,0.85)"/></svg>`,
+            `<svg viewBox="0 0 28 28" width="100%" height="100%"><defs><linearGradient id="sqStar" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#60A5FA"/><stop offset="50%" stop-color="#1E40AF"/><stop offset="100%" stop-color="#172554"/></linearGradient></defs><path d="M14 2 L17.6 10 L26 10.8 L19.6 16.4 L21.4 25 L14 20.4 L6.6 25 L8.4 16.4 L2 10.8 L10.4 10 Z" fill="url(#sqStar)"/></svg>`,
+            `<svg viewBox="0 0 28 28" width="100%" height="100%"><g stroke="#312E81" stroke-width="1.8" stroke-linecap="round"><line x1="14" y1="3" x2="14" y2="25"/><line x1="4.5" y1="8.5" x2="23.5" y2="19.5"/><line x1="4.5" y1="19.5" x2="23.5" y2="8.5"/><path d="M11.5 6.5 L14 9 L16.5 6.5 M11.5 21.5 L14 19 L16.5 21.5" fill="none" stroke-width="1.3"/></g><circle cx="14" cy="14" r="1.3" fill="rgba(255,255,255,0.85)"/></svg>`,
+            `<svg viewBox="0 0 24 24" width="100%" height="100%"><defs><radialGradient id="sqRoundR"><stop offset="0%" stop-color="#FB7185"/><stop offset="55%" stop-color="#9F1239"/><stop offset="100%" stop-color="#4C0519"/></radialGradient></defs><circle cx="12" cy="12" r="10" fill="url(#sqRoundR)"/><circle cx="12" cy="12" r="2.2" fill="rgba(255,255,255,0.75)"/></svg>`,
+            `<svg viewBox="0 0 24 24" width="100%" height="100%"><defs><linearGradient id="sqRoundP" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#E0F2FE"/><stop offset="50%" stop-color="#FBCFE8"/><stop offset="100%" stop-color="#C084FC"/></linearGradient></defs><circle cx="12" cy="12" r="10" fill="url(#sqRoundP)"/><circle cx="12" cy="12" r="2.2" fill="rgba(255,255,255,0.9)"/></svg>`,
+            `<svg viewBox="0 0 26 26" width="100%" height="100%"><defs><linearGradient id="sqLeaf" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FEF08A"/><stop offset="60%" stop-color="#CA8A04"/><stop offset="100%" stop-color="#713F12"/></linearGradient></defs><path d="M13 3 C20 6, 22 14, 15 21 C12 20, 6 16, 5 10 C7 7, 10 4, 13 3 Z" fill="url(#sqLeaf)"/><path d="M13 5 L13 22" stroke="rgba(255,255,255,0.5)" stroke-width="1"/></svg>`
+        ];
+
+        function toggleSequinMode() {
+            sequinModeEnabled = !sequinModeEnabled;
+            const label = document.getElementById('sequin-label');
+            const mobileLabel = document.querySelector('.mobile-sequin-label');
+            const text = sequinModeEnabled ? '亮片模式：開' : '亮片模式：關';
+            if (label) label.textContent = text;
+            if (mobileLabel) mobileLabel.textContent = text;
+        }
+
+        document.addEventListener('mousemove', (e) => {
+            if (!sequinModeEnabled) return;
+            const now = Date.now();
+            if (now - lastSparkleTime < 60) return;
+            lastSparkleTime = now;
+
+            const sequin = document.createElement('div');
+            sequin.className = 'cursor-sparkle';
+            const size = (18 + Math.random() * 14) * 1.5;
+            const rStart = Math.floor(Math.random() * 360);
+            const rEnd = rStart + (Math.random() > 0.5 ? 190 : -190);
+            const driftX = (Math.random() - 0.5) * 48;
+            const hue = Math.floor(Math.random() * 360);
+
+            sequin.style.width = `${size}px`;
+            sequin.style.height = `${size}px`;
+            sequin.style.left = `${e.clientX}px`;
+            sequin.style.top = `${e.clientY}px`;
+            sequin.style.setProperty('--r-start', `${rStart}deg`);
+            sequin.style.setProperty('--r-end', `${rEnd}deg`);
+            sequin.style.setProperty('--drift-x', `${driftX}px`);
+            sequin.style.setProperty('--hue', `${hue}deg`);
+            sequin.innerHTML = sequinSvgs[Math.floor(Math.random() * sequinSvgs.length)];
+            document.body.appendChild(sequin);
+
+            setTimeout(() => sequin.remove(), 1150);
+        });
+
+        // 7. 點擊按鍵炸 68 顆彩色亮粉
+        const confettiPalette = [
+            '#FF2E7E', '#FF4D8D', '#FF85A2', '#FFD166', '#FFE66D',
+            '#72EFDD', '#48BFE3', '#00F5D4', '#7B2CBF', '#C77DFF',
+            '#FFFFFF', '#A0C4FF', '#CAFFBF', '#FFADAD', '#FF9F1C'
+        ];
+
+        function burstColorGlitter(x, y, count = 68) {
+            for (let i = 0; i < count; i++) {
+                const p = document.createElement('span');
+                p.className = 'btn-confetti-particle';
+
+                const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.65;
+                const speed = 65 + Math.random() * 160;
+                const cx = Math.cos(angle) * speed;
+                const cy = Math.sin(angle) * speed + 30 + Math.random() * 55;
+                const color = confettiPalette[Math.floor(Math.random() * confettiPalette.length)];
+                const dur = 0.75 + Math.random() * 0.6;
+                const rot = (Math.random() > 0.5 ? 1 : -1) * (270 + Math.random() * 540);
+
+                const isStrip = Math.random() > 0.4;
+                const w = isStrip ? (5 + Math.random() * 7) : (6 + Math.random() * 7);
+                const h = isStrip ? (10 + Math.random() * 10) : w;
+
+                p.style.left = `${x}px`;
+                p.style.top = `${y}px`;
+                p.style.width = `${w}px`;
+                p.style.height = `${h}px`;
+                p.style.borderRadius = isStrip ? '2px' : '9999px';
+                p.style.background = color;
+                p.style.setProperty('--cx', `${cx}px`);
+                p.style.setProperty('--cy', `${cy}px`);
+                p.style.setProperty('--cr', `${rot}deg`);
+                p.style.setProperty('--c-dur', `${dur}s`);
+                p.style.setProperty('--c-glow', color);
+
+                document.body.appendChild(p);
+                setTimeout(() => p.remove(), dur * 1000 + 80);
+            }
+        }
+
+        document.addEventListener('click', (e) => {
+            const btn = e.target.closest('button, a[data-route], .btn-glitter');
+            if (!btn) return;
+            const rect = btn.getBoundingClientRect();
+            const originX = e.clientX || (rect.left + rect.width / 2);
+            const originY = e.clientY || (rect.top + rect.height / 2);
+            burstColorGlitter(originX, originY, 68);
+        });
+
+        // 8. 互動牆便利貼新增與底部持續流動亮片
+        const stickyColors = ['#09090B', '#18181B', '#111827', '#0F0F12'];
+
+        function escapeHtml(str) {
+            return str
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function submitWallNote(event) {
+            event.preventDefault();
+            const nameInput = document.getElementById('wall-name');
+            const msgInput = document.getElementById('wall-message');
+            const container = document.getElementById('wall-notes-container');
+
+            const name = nameInput.value.trim();
+            const message = msgInput.value.trim();
+            if (!name || !message) return;
+
+            const note = document.createElement('div');
+            note.className = 'sticky-note';
+            const bgColor = stickyColors[Math.floor(Math.random() * stickyColors.length)];
+            const rot = (Math.random() * 6 - 3).toFixed(1);
+            note.style.background = bgColor;
+            note.style.setProperty('--note-rot', `${rot}deg`);
+            note.innerHTML = `
+                <p class="text-sm text-white leading-relaxed whitespace-pre-line break-words">${escapeHtml(message)}</p>
+                <div class="mt-3 pt-2 border-t border-white/20 text-xs font-bold text-zinc-300 text-right">— ${escapeHtml(name)}</div>
+            `;
+
+            container.prepend(note);
+            nameInput.value = '';
+            msgInput.value = '';
+        }
+
+        function spawnWallFloatingSequin() {
+            const layer = document.getElementById('wall-sequin-layer');
+            if (!layer) return;
+
+            const sequin = document.createElement('div');
+            sequin.className = 'wall-floating-sequin';
+            const size = 22 + Math.random() * 22;
+            const left = Math.random() * 96 + 2;
+            const top = 78 + Math.random() * 18;
+            const driftX = (Math.random() > 0.5 ? 1 : -1) * (90 + Math.random() * 140);
+            const driftY = -(10 + Math.random() * 26);
+            const dur = 4.2 + Math.random() * 2.8;
+            const rStart = Math.floor(Math.random() * 360);
+            const rEnd = rStart + (Math.random() > 0.5 ? 300 : -300);
+            const hue = Math.floor(Math.random() * 360);
+
+            sequin.style.width = `${size}px`;
+            sequin.style.height = `${size}px`;
+            sequin.style.left = `${left}%`;
+            sequin.style.top = `${top}%`;
+            sequin.style.setProperty('--drift-x', `${driftX}px`);
+            sequin.style.setProperty('--drift-y', `${driftY}px`);
+            sequin.style.setProperty('--w-dur', `${dur}s`);
+            sequin.style.setProperty('--r-start', `${rStart}deg`);
+            sequin.style.setProperty('--r-end', `${rEnd}deg`);
+            sequin.style.setProperty('--hue', `${hue}deg`);
+            sequin.innerHTML = sequinSvgs[Math.floor(Math.random() * sequinSvgs.length)];
+            layer.appendChild(sequin);
+
+            setTimeout(() => sequin.remove(), dur * 1000 + 100);
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            renderProjectCarousels('carousel-graphic', portfolioProjects.graphic);
+            renderProjectCarousels('carousel-physical', portfolioProjects.physical);
+            renderProjectCarousels('carousel-photo', portfolioProjects.photo);
+            syncPageFromHash();
+
+            // 捲動連動：讓斜向雷射反光隨頁面捲動平滑滑過箔紙
+            const sheenEl = document.getElementById('silver-laser-sheen');
+            let sheenTicking = false;
+            const updateLaserSheen = () => {
+                if (sheenEl) {
+                    const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+                    const progress = Math.min(1, Math.max(0, window.scrollY / maxScroll));
+                    const sheenX = -26 + progress * 52;
+                    const sheenHue = progress * 38;
+                    sheenEl.style.setProperty('--sheen-x', `${sheenX.toFixed(2)}%`);
+                    sheenEl.style.setProperty('--sheen-hue', `${sheenHue.toFixed(1)}deg`);
+                }
+                sheenTicking = false;
+            };
+            window.addEventListener('scroll', () => {
+                if (!sheenTicking) {
+                    window.requestAnimationFrame(updateLaserSheen);
+                    sheenTicking = true;
+                }
+            }, { passive: true });
+            updateLaserSheen();
+
+            for (let i = 0; i < 6; i++) {
+                setTimeout(spawnWallFloatingSequin, i * 260);
+            }
+            setInterval(spawnWallFloatingSequin, 420);
+
+            document.querySelectorAll('.btn-glitter').forEach(btn => {
+                if (btn.querySelector('.btn-starburst')) return;
+                const spots = [
+                    { top: '20%', left: '15%', size: 8, dur: '2.4s', delay: '0s' },
+                    { top: '70%', left: '35%', size: 10, dur: '3.1s', delay: '0.5s' },
+                    { top: '25%', left: '72%', size: 9, dur: '2.7s', delay: '0.9s' },
+                    { top: '75%', left: '85%', size: 7, dur: '3.4s', delay: '0.3s' }
+                ];
+                spots.forEach(s => {
+                    const span = document.createElement('span');
+                    span.className = 'btn-starburst';
+                    span.style.cssText = `top:${s.top};left:${s.left};width:${s.size}px;height:${s.size}px;--tw-dur:${s.dur};--tw-delay:${s.delay};`;
+                    btn.appendChild(span);
+                });
+            });
+        });
+    </script>
+</body>
+</html>
